@@ -143,9 +143,6 @@ $RECYCLE.BIN/
 .Trash-*
 .nfs*
 
-# Local-only documents (Full PDF kept off public GitHub)
-docs/
-
 # Environment files & secrets
 .env
 .env.*
