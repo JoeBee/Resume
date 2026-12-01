@@ -1,0 +1,306 @@
+@if (resumeData(); as resume) {
+  <div class="resume-document">
+    <mat-card class="modern-card resume-section resume-header contact-flex-container222">
+      <div class="profile-image-wrapper">
+        <img [src]="resume.profile.image" alt="Profile" class="profile-image" />
+      </div>
+      <div class="contact-info">
+        <h2 class="mt-2">{{ resume.profile.name }}</h2>
+        @if (resume.profile.headline) {
+          <div class="headline">{{ resume.profile.headline }}</div>
+        }
+        @if (resume.profile.tagline) {
+          <div class="text-muted">{{ resume.profile.tagline }}</div>
+        }
+        <div class="text-muted">{{ resume.profile.address }}</div>
+        <div class="text-muted">{{ resume.profile.email }} | {{ resume.profile.phone }}</div>
+        <div class="text-muted d-flex flex-wrap align-items-center" style="gap: 1.5rem;">
+          <a [href]="'https://' + resume.profile.linkedin" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <mat-icon>link</mat-icon> LinkedIn
+          </a>
+          @if (resume.profile.github) {
+            <a [href]="'https://' + resume.profile.github" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <mat-icon>code</mat-icon> GitHub
+            </a>
+          }
+          <a mat-raised-button class="print-resume-button" href="assets/Joseph%20Beyer%20Resume.pdf" download="Joseph Beyer Resume.pdf">
+            <mat-icon>description</mat-icon> Download Resume (PDF)
+          </a>
+        </div>
+      </div>
+    </mat-card>
+    @if (resume.availability) {
+      <mat-card class="modern-card resume-section availability-card">
+        <div class="section-header">
+          <mat-icon class="section-icon">work_history</mat-icon>
+          <h4>{{ resume.availability.title }}</h4>
+        </div>
+        <ul class="availability-list">
+          @for (item of resume.availability.items; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </mat-card>
+    }
+    <mat-card class="modern-card resume-section summary-section">
+      <div class="section-header">
+        <mat-icon class="section-icon">person</mat-icon>
+        <h4>Summary</h4>
+      </div>
+      <ul>
+        @for (item of resume.summary.technical_skills_experience; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+      <div><strong>Looking for:</strong> {{ resume.summary.next_great_challenge }}</div>
+      <div><strong>Key Strengths:</strong>
+      <ul>
+        @for (item of resume.summary.key_strengths; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+    <div><strong>Interests:</strong> {{ resume.summary.hobbies.join(', ') }}</div>
+  </mat-card>
+  <mat-card class="modern-card resume-section technical-section">
+    <div class="section-header">
+      <mat-icon class="section-icon">code</mat-icon>
+      <h4>Technical Summary</h4>
+    </div>
+    <div class="skill-category">
+      <h5><mat-icon>psychology</mat-icon> Applied AI & AI-Assisted Development</h5>
+      <div class="skill-chips">
+        @for (skill of resume.technical_summary.ai_ml_leadership; track skill) {
+          <span class="skill-chip ai-ml">{{ skill
+          }}</span>
+        }
+      </div>
+    </div>
+    <div class="skill-category">
+      <h5><mat-icon>computer</mat-icon> Frontend Development</h5>
+      <div class="skill-chips">
+        @for (skill of resume.technical_summary.frontend_development; track skill) {
+          <span class="skill-chip frontend">{{
+            skill
+          }}</span>
+        }
+      </div>
+    </div>
+    <div class="skill-category">
+      <h5><mat-icon>dns</mat-icon> Backend Development</h5>
+      <div class="skill-chips">
+        @for (skill of resume.technical_summary.backend_development; track skill) {
+          <span class="skill-chip backend">{{
+            skill
+          }}</span>
+        }
+      </div>
+    </div>
+    <div class="skill-category">
+      <h5><mat-icon>cloud_queue</mat-icon> Cloud & DevOps</h5>
+      <div class="skill-chips">
+        @for (skill of resume.technical_summary.cloud_devops; track skill) {
+          <span class="skill-chip cloud">{{ skill
+          }}</span>
+        }
+      </div>
+    </div>
+    <div class="skill-category">
+      <h5><mat-icon>smart_toy</mat-icon> Automation Tools</h5>
+      <div class="skill-chips">
+        @for (skill of resume.technical_summary.automation_tools; track skill) {
+          <span class="skill-chip automation">{{
+            skill
+          }}</span>
+        }
+      </div>
+    </div>
+    <div class="skill-category">
+      <h5><mat-icon>settings</mat-icon> Development Tools</h5>
+      <div class="skill-chips">
+        @for (skill of resume.technical_summary.development_tools; track skill) {
+          <span class="skill-chip tools">{{ skill
+          }}</span>
+        }
+      </div>
+    </div>
+  </mat-card>
+  @if (resume.selected_projects?.length) {
+    <mat-card class="modern-card resume-section project-section">
+      <div class="section-header">
+        <mat-icon class="section-icon">psychology</mat-icon>
+        <h4>Selected Project</h4>
+      </div>
+      @for (project of resume.selected_projects; track project) {
+        <div class="professional-experience">
+          <div class="job-header">
+            <div class="job-details">
+              <strong>{{ project.name }}</strong> · {{ project.type }}
+            </div>
+          </div>
+          <p>{{ project.description }}</p>
+          @if (project.url || project.repo) {
+            <div class="d-flex flex-wrap mb-2" style="gap: 1.25rem;">
+              @if (project.url) {
+                <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="contact-link">
+                  <mat-icon>open_in_new</mat-icon> Live App
+                </a>
+              }
+              @if (project.repo) {
+                <a [href]="project.repo" target="_blank" rel="noopener noreferrer" class="contact-link">
+                  <mat-icon>code</mat-icon> Source on GitHub
+                </a>
+              }
+            </div>
+          }
+          <div class="skill-chips">
+            @for (tech of project.tech; track tech) {
+              <span class="skill-chip">{{ tech }}</span>
+            }
+          </div>
+        </div>
+      }
+    </mat-card>
+  }
+  <mat-card class="modern-card resume-section achievements-section">
+    <div class="section-header">
+      <mat-icon class="section-icon">emoji_events</mat-icon>
+      <h4>Key Achievements</h4>
+    </div>
+    @for (category of resume.key_achievements; track category) {
+      <div class="achievement-category">
+        <h5 class="achievement-category-title">
+          <mat-icon class="category-icon">{{ getCategoryIcon(category.category) }}</mat-icon>
+          {{ category.category }}
+        </h5>
+        <ul class="achievement-list">
+          @for (achievement of category.achievements; track achievement) {
+            <li class="achievement-item">
+              <mat-icon class="achievement-icon">check_circle</mat-icon>
+              {{ achievement }}
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </mat-card>
+  <mat-card class="modern-card resume-section education-section">
+    <div class="section-header">
+      <mat-icon class="section-icon">school</mat-icon>
+      <h4>Education</h4>
+    </div>
+    @for (edu of resume.education; track edu) {
+      <div class="mb-2 education-item">
+        <div class="education-header">
+          <mat-icon class="education-icon">school</mat-icon>
+          <div class="education-details">
+            <strong>{{ edu.degree }}</strong> - {{ edu.school }}<br>
+            @if (edu.date) {
+              <span class="text-muted">{{ edu.date }}<br></span>
+            }
+            @if (edu.address) {
+              <span>{{ edu.address }}</span>
+            }
+            @if (edu.gpa) {
+              <span> | {{ edu.gpa }}</span>
+            }
+            @if (edu.notes) {
+              <span> | {{ edu.notes }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </mat-card>
+  <mat-card class="modern-card resume-section experience-section">
+    <div class="section-header">
+      <mat-icon class="section-icon">work</mat-icon>
+      <h4>Professional Experience</h4>
+    </div>
+    @for (job of resume.professional_experience; track job) {
+      <div class="professional-experience">
+        <div class="job-header">
+          <mat-icon class="job-icon">work</mat-icon>
+          <div class="job-details">
+            <strong>{{ job.title || job.role }}</strong> - {{ job.company }}@if (job.address) {
+            <span>, {{
+            job.address }}</span>
+            }<br>
+            <span class="text-muted">{{ job.date }}</span>
+          </div>
+        </div>
+        @if (job.tech) {
+          <div class="job-tech">
+            <strong>Technologies:</strong>
+            <div class="skill-chips">
+              @for (tech of job.tech; track tech) {
+                <span class="skill-chip">{{ tech }}</span>
+              }
+            </div>
+          </div>
+        }
+        @if (job.tasks) {
+          <span>
+            <strong>Tasks:</strong>
+            <ul>
+              @for (t of job.tasks; track t) {
+                <li>{{ t }}</li>
+              }
+            </ul>
+          </span>
+        }
+        @if (job.projects) {
+          <span>
+            <strong>Projects:</strong>
+            <ul>
+              @for (p of job.projects; track p) {
+                <li><strong>{{ p.name }}:</strong> {{ p.description }}</li>
+              }
+            </ul>
+          </span>
+        }
+      </div>
+    }
+  </mat-card>
+  @if (resume.earlier_experience?.length) {
+    <mat-card class="modern-card resume-section experience-section">
+      <div class="section-header">
+        <mat-icon class="section-icon">history</mat-icon>
+        <h4>Additional & Earlier Experience</h4>
+      </div>
+      @for (role of resume.earlier_experience; track role) {
+        <div class="professional-experience">
+          <div class="job-header">
+            <mat-icon class="job-icon">work_outline</mat-icon>
+            <div class="job-details">
+              <strong>{{ role.role }}</strong> - {{ role.company }}
+            </div>
+          </div>
+          <p>{{ role.description }}</p>
+        </div>
+      }
+    </mat-card>
+  }
+  <mat-card class="modern-card resume-section training-section">
+    <div class="section-header">
+      <mat-icon class="section-icon">verified</mat-icon>
+      <h4>Additional Training & Education</h4>
+    </div>
+    <ul>
+      @for (item of resume.additional_training_education; track item) {
+        <li class="certification-item">
+          <mat-icon class="cert-icon">verified</mat-icon>
+          {{ item }}
+        </li>
+      }
+    </ul>
+  </mat-card>
+</div>
+}
+
+<app-chatbot></app-chatbot>
+
+<div class="scroll-arrows">
+  <button class="scroll-arrow up-arrow" (click)="scrollToTop()" aria-label="Scroll to top" title="Scroll to top"></button>
+  <button class="scroll-arrow down-arrow" (click)="scrollToBottom()" aria-label="Scroll to bottom" title="Scroll to bottom"></button>
+</div>

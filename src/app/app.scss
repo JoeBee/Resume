@@ -1,0 +1,99 @@
+.spacer {
+    flex: 1 1 auto;
+}
+
+.active-link {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.custom-tabs {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+    background: none;
+
+    .mat-tab-group {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+        background: none;
+    }
+
+    .mat-tab-label {
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        min-width: 120px;
+        color: var(--primary-color);
+    }
+
+    .mat-tab-label-active {
+        color: var(--primary-dark);
+    }
+}
+
+// Mobile-friendly app layout
+@media (max-width: 768px) {
+    mat-toolbar {
+        padding: 0 16px;
+
+        span {
+            font-size: 1.1rem !important;
+        }
+    }
+
+    .custom-tabs {
+        .mat-tab-label {
+            font-size: 1rem !important;
+            min-width: 80px !important;
+            padding: 0 8px !important;
+        }
+
+        .mat-tab-label-container {
+            padding: 0 4px;
+        }
+    }
+
+    .container {
+        padding: 0 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    mat-toolbar {
+        padding: 0 12px;
+
+        span {
+            font-size: 1rem !important;
+        }
+    }
+
+    .custom-tabs {
+        .mat-tab-label {
+            font-size: 0.9rem !important;
+            min-width: 70px !important;
+            padding: 0 4px !important;
+        }
+    }
+
+    .container {
+        padding: 0 4px;
+    }
+}
+
+// Ensure proper touch targets
+@media (max-width: 768px) {
+    .mat-tab-label {
+        min-height: 48px !important;
+    }
+
+    mat-toolbar button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}

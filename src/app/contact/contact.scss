@@ -1,0 +1,75 @@
+.availability-note {
+    max-width: 28rem;
+    margin: 1rem auto 0;
+    line-height: 1.45;
+}
+
+// Add 22px margin to mat-card using ::ng-deep
+// ::ng-deep {
+//     mat-card {
+//         margin: 22px !important;
+//     }
+// }
+
+// Mobile-friendly contact page
+@media (max-width: 768px) {
+    mat-card {
+        padding: 1.5rem !important;
+        margin: 0.5rem;
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.75rem !important;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        a {
+            word-break: break-all;
+            color: #3f51b5;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    mat-card {
+        padding: 1rem !important;
+        margin: 0.25rem;
+
+        h2 {
+            font-size: 1.3rem;
+        }
+
+        .mb-2 {
+            font-size: 0.9rem;
+        }
+    }
+}
+
+// Ensure proper touch targets for links
+@media (max-width: 768px) {
+    mat-card a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 0;
+    }
+}
+
+::ng-deep {
+    .mat-mdc-card {
+        text-align: center !important;
+        // background-color: lightgray !important;
+        margin: 1rem !important;
+        padding: 1rem !important;
+    }
+}

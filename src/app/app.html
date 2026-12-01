@@ -1,0 +1,10 @@
+<mat-toolbar color="primary">
+  <span class="me-4" style="font-weight: 500; font-size: 1.3rem;">Joseph H. Beyer</span>
+</mat-toolbar>
+<mat-tab-group class="custom-tabs" [selectedIndex]="selectedTabIndex" (selectedIndexChange)="onTabChange($event)">
+  <mat-tab label="Resume"></mat-tab>
+  <mat-tab label="Contact"></mat-tab>
+</mat-tab-group>
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

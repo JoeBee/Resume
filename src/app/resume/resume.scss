@@ -1,0 +1,632 @@
+.resume-actions {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1000;
+
+    .print-download-btn {
+        background: var(--background-primary) !important;
+        color: var(--primary-color) !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 50% !important;
+        width: 48px !important;
+        height: 48px !important;
+        box-shadow: var(--shadow-md) !important;
+        transition: all 0.3s ease !important;
+
+        &:hover {
+            background: var(--primary-color) !important;
+            color: white !important;
+            transform: translateY(-2px) !important;
+            box-shadow: var(--shadow-lg) !important;
+        }
+
+        mat-icon {
+            font-size: 20px;
+            width: 20px;
+            height: 20px;
+        }
+    }
+}
+
+.profile-image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+}
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+}
+
+.profile-image:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-xl);
+}
+
+mat-card.contact-flex-container222 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+    padding: 1.5rem !important;
+    flex-direction: row !important;
+}
+
+mat-card.contact-flex-container222 .mat-mdc-card-content {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+    padding: 0 !important;
+    flex-direction: row !important;
+    width: 100% !important;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+}
+
+.headline {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0.25rem 0 0.35rem;
+    line-height: 1.35;
+}
+
+.availability-list {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.availability-list li {
+    margin-bottom: 0.4rem;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-md);
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.contact-link:hover {
+    background-color: var(--background-secondary);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.contact-link mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+// Skill Categories
+.skill-category {
+    margin-bottom: var(--space-lg);
+}
+
+.skill-category h5 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-sm);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.skill-category h5 mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: var(--primary-color);
+}
+
+.skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+// Education Items
+.education-item {
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md);
+    background: var(--background-secondary);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary-color);
+}
+
+.education-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.education-icon {
+    color: var(--primary-color);
+    margin-top: 2px;
+}
+
+.education-details {
+    flex: 1;
+}
+
+// Job Experience
+.job-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    padding: var(--space-md);
+    background: var(--background-secondary);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--accent-color);
+}
+
+.job-icon {
+    color: var(--accent-color);
+    margin-top: 2px;
+}
+
+.job-details {
+    flex: 1;
+}
+
+.job-tech {
+    margin: var(--space-md) 0;
+}
+
+.job-tech strong {
+    display: block;
+    margin-bottom: var(--space-sm);
+    color: var(--text-primary);
+}
+
+// Certifications
+.certification-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: 0.25rem !important;
+    padding: 0.25rem !important;
+    background: var(--background-secondary);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--success-color);
+}
+
+.cert-icon {
+    color: var(--success-color);
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+// Consistent spacing for section headers
+mat-card h4 {
+    margin-bottom: .2rem;
+    margin-top: 0;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+// Consistent spacing for content after headers
+mat-card h4+* {
+    margin-top: 0;
+}
+
+// Consistent spacing for strong elements (sub-headers)
+mat-card strong {
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 0.0rem;
+}
+
+// Consistent spacing for lists and content blocks
+mat-card ul {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+mat-card div {
+    margin-bottom: 0.25rem;
+}
+
+// Ensure consistent spacing for the last element in each section
+mat-card div:last-child,
+mat-card ul:last-child {
+    margin-bottom: 0;
+}
+
+.scroll-arrows {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    z-index: 1000;
+}
+
+.scroll-arrow {
+    width: 0;
+    height: 0;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.4;
+
+    &:hover {
+        opacity: 0.8;
+        transform: scale(1.2);
+    }
+
+    &.up-arrow {
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-bottom: 20px solid var(--primary-color);
+    }
+
+    &.down-arrow {
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-top: 20px solid var(--primary-color);
+    }
+}
+
+// Enhanced mobile responsiveness
+@media (max-width: 768px) {
+    .resume-actions {
+        top: 70px;
+        right: 16px;
+
+        .print-download-btn {
+            width: 44px !important;
+            height: 44px !important;
+
+            mat-icon {
+                font-size: 18px;
+                width: 18px;
+                height: 18px;
+            }
+        }
+    }
+
+    mat-card.contact-flex-container222 {
+        flex-direction: column !important;
+        gap: 1.5rem !important;
+        padding: 1rem !important;
+    }
+
+    .profile-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .contact-info {
+        align-items: center;
+        text-align: center;
+        min-width: auto;
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .text-muted {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 0.25rem;
+        }
+    }
+
+    .scroll-arrows {
+        right: 10px;
+        gap: 1rem;
+
+        .scroll-arrow {
+            &.up-arrow {
+                border-left: 20px solid transparent;
+                border-right: 20px solid transparent;
+                border-bottom: 35px solid var(--primary-color);
+            }
+
+            &.down-arrow {
+                border-left: 20px solid transparent;
+                border-right: 20px solid transparent;
+                border-top: 35px solid var(--primary-color);
+            }
+        }
+    }
+
+    // Improve card readability on mobile
+    mat-card {
+        margin-bottom: 1rem !important;
+        padding: 1rem !important;
+
+        h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+
+            li {
+                margin-bottom: 0.5rem;
+                line-height: 1.4;
+            }
+        }
+
+        .mb-2,
+        .mb-3 {
+            margin-bottom: 0.75rem !important;
+        }
+
+        strong {
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.25rem;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    mat-card.contact-flex-container222 {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+
+    .contact-info {
+        align-items: center;
+        text-align: center;
+
+        h2 {
+            font-size: 1.3rem;
+        }
+
+        .text-muted {
+            font-size: 0.85rem;
+        }
+    }
+
+    .scroll-arrows {
+        right: 8px;
+
+        .scroll-arrow {
+            &.up-arrow {
+                border-left: 18px solid transparent;
+                border-right: 18px solid transparent;
+                border-bottom: 32px solid var(--primary-color);
+            }
+
+            &.down-arrow {
+                border-left: 18px solid transparent;
+                border-right: 18px solid transparent;
+                border-top: 32px solid var(--primary-color);
+            }
+        }
+    }
+
+    // Hide scroll arrows on very small screens to avoid interference
+    @media (max-height: 600px) {
+        .scroll-arrows {
+            display: none;
+        }
+    }
+}
+
+// Landscape orientation adjustments
+@media (max-width: 768px) and (orientation: landscape) {
+    mat-card.contact-flex-container222 {
+        flex-direction: row !important;
+        gap: 1rem !important;
+    }
+
+    .profile-image {
+        width: 80px;
+        height: 80px;
+    }
+
+    .contact-info {
+        text-align: left;
+        align-items: flex-start;
+
+        h2 {
+            font-size: 1.2rem;
+        }
+    }
+}
+
+.professional-experience {
+    // background-color: lightblue !important;
+    margin-bottom: 1rem !important;
+}
+
+// Override spacing for Key Achievements section
+.achievement-category {
+    margin-bottom: 0.25rem !important;
+    margin-top: 0.25rem !important;
+    padding: 0.25rem !important;
+}
+
+.achievement-category:first-child {
+    margin-top: 0.5rem !important;
+}
+
+.achievement-category-title {
+    margin-bottom: 0.25rem !important;
+    margin-top: 0 !important;
+}
+
+.achievement-item {
+    margin-bottom: 1px !important;
+    padding: 1px 0.25rem !important;
+}
+
+.achievement-list {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+// Reduce spacing after the main section header
+.section-header {
+    margin-bottom: 0.5rem !important;
+}
+
+
+::ng-deep {
+    .mat-mdc-card {
+        background: var(--background-primary) !important;
+        margin: var(--space-md) !important;
+        padding: var(--space-lg) !important;
+        border-radius: var(--radius-lg) !important;
+        box-shadow: var(--shadow-md) !important;
+        border: 1px solid var(--border-light) !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .mat-mdc-card:hover {
+        transform: none !important;
+        box-shadow: var(--shadow-md) !important;
+    }
+}
+
+.resume-document {
+    display: flex;
+    flex-direction: column;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.resume-section {
+    order: 5;
+}
+
+.resume-header {
+    order: 0;
+}
+
+.availability-card {
+    order: 1;
+}
+
+.summary-section {
+    order: 2;
+}
+
+.experience-section {
+    order: 3;
+}
+
+.project-section {
+    order: 4;
+}
+
+.technical-section {
+    order: 5;
+}
+
+.achievements-section {
+    order: 6;
+}
+
+.education-section {
+    order: 7;
+}
+
+.training-section {
+    order: 8;
+}
+
+.resume-document ::ng-deep .mat-mdc-card {
+    border-radius: 0.5rem !important;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.06) !important;
+}
+
+.resume-header {
+    border-top: 3px solid var(--primary-color);
+}
+
+.print-resume-button {
+    margin-top: 0.5rem;
+    color: #fff !important;
+    background: var(--primary-color) !important;
+}
+
+.section-header {
+    border-bottom-width: 1px;
+    border-bottom-color: var(--border-color);
+}
+
+.section-header h4 {
+    font-size: 1.25rem;
+}
+
+.skill-category {
+    margin-bottom: 1rem;
+}
+
+.job-header {
+    background: transparent;
+    border-left: 2px solid var(--primary-color);
+    border-radius: 0;
+    padding: 0.5rem 0.75rem;
+}
+
+@media print {
+    .resume-document {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .resume-section {
+        box-shadow: none !important;
+        border: 0 !important;
+        border-bottom: 1px solid #bbb !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 12px 0 !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    .profile-image-wrapper,
+    .print-resume-button,
+    .scroll-arrows,
+    app-chatbot {
+        display: none !important;
+    }
+
+    .contact-info {
+        align-items: flex-start !important;
+        text-align: left !important;
+    }
+}

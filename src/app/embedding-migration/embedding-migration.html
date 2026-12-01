@@ -1,0 +1,34 @@
+<div class="migration-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Embedding Model Migration</mat-card-title>
+      <mat-card-subtitle>Migrate from text-embedding-004 to gemini-embedding-001</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p>This migration will re-embed all documents in Firestore with the new gemini-embedding-001 model.</p>
+      <p><strong>Note:</strong> This may take several minutes depending on the number of documents.</p>
+
+      @if (status) {
+        <div class="status-message" [class.success]="status === 'success'" [class.error]="status === 'error'">
+          {{ statusMessage }}
+        </div>
+      }
+
+      @if (isMigrating) {
+        <div class="progress-section">
+          <p>Migration in progress... {{ progressMessage }}</p>
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        </div>
+      }
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="startMigration()" [disabled]="isMigrating">
+        Start Migration
+      </button>
+      <button mat-button (click)="checkStatus()" [disabled]="isMigrating">
+        Check Status
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+

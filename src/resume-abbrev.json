@@ -1,0 +1,396 @@
+{
+    "profile": {
+        "name": "Joseph H. Beyer",
+        "address": "Concord, MA 01742",
+        "email": "Joe@bcjj.com",
+        "phone": "978.273.0215",
+        "linkedin": "www.linkedin.com/in/joseph-beyer-6148171",
+        "github": "github.com/JoeBee",
+        "image": "assets/JoeProfileLinkedIn.jpg",
+        "headline": "Senior Software Engineer | Applied AI, .NET & Angular",
+        "tagline": "Concord, MA · Open to contract, part-time, and hybrid/on-site work in Concord, Cambridge, and Lowell"
+    },
+    "availability": {
+        "title": "Currently seeking",
+        "items": [
+            "Open to contract, part-time, and full-time software engineering work",
+            "On-site several days per week in Concord, Cambridge, Lowell, and nearby Greater Boston / MetroWest",
+            "Hybrid is welcome; I am not limited to fully remote roles",
+            "Compensation is flexible and open for discussion based on the role, scope, and schedule"
+        ]
+    },
+    "summary": {
+        "technical_skills_experience": [
+            "Senior software engineer with extensive experience delivering data-intensive applications for government, defense, transportation, insurance, financial services, and enterprise teams.",
+            "Combines full-stack engineering in Angular, TypeScript, C#/.NET, SQL Server, Azure, and Firebase with a quantitative foundation (M.S. in Scientific Computing, B.A. in Mathematics) applied to actuarial modeling, statistical analysis, and data-processing systems.",
+            "Recent hands-on AI work includes a personal Angular and Firebase portfolio chatbot using the Gemini API, text embeddings, Firestore-stored vectors, cosine-similarity retrieval, and retrieval-augmented generation (RAG), alongside daily AI-assisted development with Cursor IDE and GitHub Copilot."
+        ],
+        "next_great_challenge": "Seeking hands-on software engineering work with a local team, including contract, part-time, and hybrid/on-site opportunities near Concord, Cambridge, or Lowell.",
+        "key_strengths": [
+            "Hands-on full-stack development, from translating business requirements through implementation, modernization, and support.",
+            "Practical experience integrating Gemini API, text embeddings, and vector search in a personal RAG portfolio application.",
+            "Strong analytical foundation in mathematics and scientific computing; experienced in actuarial modeling and statistical analysis.",
+            "Collaborative communicator experienced working directly with government, defense, financial-services, international, and business stakeholders."
+        ],
+        "hobbies": [
+            "Astronomy",
+            "Speed chess with friends and family",
+            "Pickleball"
+        ]
+    },
+    "technical_summary": {
+        "ai_ml_leadership": [
+            "AI-assisted development (Cursor IDE, GitHub Copilot, Claude)",
+            "Gemini API integration in a portfolio application",
+            "Retrieval-augmented generation (RAG)",
+            "Text embeddings, Firestore storage, and cosine-similarity retrieval",
+            "Grounded prompts using retrieved source content",
+            "AI-assisted code drafting, review, and debugging"
+        ],
+        "frontend_development": [
+            "Angular (standalone components, modern Angular & AngularJS)",
+            "TypeScript & JavaScript ES6+",
+            "Angular Material & Material Design",
+            "Responsive Web Design & Bootstrap",
+            "HTML5 / CSS3 / SCSS",
+            "Reactive Programming (RxJS)",
+            "Progressive Web Apps (PWA)"
+        ],
+        "backend_development": [
+            "C# / .NET Core & .NET Framework",
+            "ASP.NET / ASP.NET Web API & RESTful Services",
+            "Entity Framework & LINQ",
+            "T-SQL & SQL Server",
+            "XML & XSLT",
+            "NoSQL Databases & Real-time Sync (Firestore)",
+            "Serverless Functions (Firebase Cloud Functions)",
+            "Mathematical, Actuarial & Statistical Modeling"
+        ],
+        "cloud_devops": [
+            "Google Firebase (Hosting, Firestore, Cloud Functions, Auth, Security Rules)",
+            "Microsoft Azure (Azure DevOps, Cloud Services)",
+            "Git & GitHub Version Control",
+            "Legacy System Modernization & Data Migration",
+            "Government & Defense Security Protocols (Public Trust)"
+        ],
+        "automation_tools": [
+            "UiPath RPA",
+            "Process Automation",
+            "Document Scanning & Data Extraction",
+            "Data Cleansing & Workflow Automation",
+            "Business Process Integration"
+        ],
+        "development_tools": [
+            "Visual Studio",
+            "VS Code",
+            "Cursor IDE (AI-Assisted)",
+            "GitHub Copilot",
+            "Firebase Console & CLI",
+            "Postman API Testing",
+            "Chrome DevTools"
+        ]
+    },
+    "selected_projects": [
+        {
+            "name": "Resume Q&A Chatbot",
+            "type": "Personal portfolio project",
+            "url": "https://joebeyerresume.web.app",
+            "repo": "https://github.com/JoeBee/Resume",
+            "description": "Built an Angular and Firebase resume application with an interactive RAG chatbot that retrieves relevant resume chunks using Gemini text embeddings stored in Firestore and cosine-similarity ranking, then generates grounded answers via the Gemini API.",
+            "tech": ["Angular 21", "TypeScript", "Firebase Hosting & Firestore", "Gemini API", "Embeddings", "RAG"]
+        }
+    ],
+    "key_achievements": [
+        {
+            "category": "Applied AI & Development",
+            "achievements": [
+                "Built a personal portfolio chatbot using the Gemini API, text embeddings, Firestore, cosine-similarity retrieval, and retrieval-augmented generation (RAG)",
+                "Adopted AI-assisted development workflows with Cursor IDE and GitHub Copilot for implementation, code review, and debugging",
+                "Developed a web-based Angular application for real-time ship and fleet management"
+            ]
+        },
+        {
+            "category": "Performance & Efficiency",
+            "achievements": [
+                "Modernized legacy VB/ASP and DOS applications into maintainable .NET, SQL Server, and web platforms",
+                "Automated shave-test analysis using statistical best-fit modeling and implemented a telephone data-retrieval system at The Gillette Company",
+                "Designed and maintained cloud-backed web applications using Google Firebase and Microsoft Azure"
+            ]
+        },
+        {
+            "category": "Government & Defense",
+            "achievements": [
+                "Contributed to data-management applications supporting UK Ministry of Defence (UK MOD) operations",
+                "Developed web-based data collection software for NHTSA's Crash Data Acquisition Network (CDAN / CISS)",
+                "Built UiPath robotic process automation to download, scan, and digitize Police Accident Reports (PARs)",
+                "Built an application to read, parse, and store streamed cargo data for U.S. Air Mobility Command (AMC)"
+            ]
+        },
+        {
+            "category": "Financial Services",
+            "achievements": [
+                "Coded mathematical and actuarial models for Long Term Care insurance rate generation at John Hancock Financial",
+                "Built reporting and PDF-generation features for insurance rate sheets and policy documents",
+                "Maintained brokerage applications, .NET Smart Client tools, and account-setup web services at Fidelity Investments"
+            ]
+        },
+        {
+            "category": "International Impact",
+            "achievements": [
+                "Consulted on-site with the European Commission's Joint Research Centre in Ispra, Italy on software system integration supporting African Union initiatives",
+                "Collaborated with international government and defense teams including the UK Ministry of Defence",
+                "Migrated legacy VB/ASP applications to C#/.NET and SQL Server and built email/PST parsing tools"
+            ]
+        }
+    ],
+    "education": [
+        {
+            "degree": "Master of Science in Scientific Computing",
+            "school": "University of Massachusetts Lowell"
+        },
+        {
+            "degree": "Bachelor of Arts in Mathematics",
+            "school": "Boston University"
+        }
+    ],
+    "professional_experience": [
+        {
+            "company": "Hi Marine Company - Remote",
+            "role": "Senior Software Engineer (Part-Time Contractor)",
+            "date": "January 2025 – Present",
+            "tech": [
+                "Angular",
+                "TypeScript",
+                "Angular Material",
+                "JavaScript ES6+",
+                "GitHub",
+                "Cursor IDE",
+                "GitHub Copilot",
+                "Google Firebase Hosting",
+                "Firebase Firestore",
+                "Firebase Cloud Functions",
+                "RESTful APIs",
+                "Responsive Web Design"
+            ],
+            "tasks": [
+                "Developed a web-based Angular application with Material Design components, integrating the vesseltracker.com API for ship and fleet management.",
+                "Used Cursor IDE and GitHub Copilot to assist with implementation, code review, refactoring, and debugging.",
+                "Deployed the application on Google Firebase Hosting and built backend features with Firestore and Firebase Cloud Functions."
+            ]
+        },
+        {
+            "company": "U.S. Dept. of Transportation - Cambridge, MA (Federal Contractor)",
+            "role": "Senior Software Engineer · Public Trust Clearance",
+            "date": "October 2013 – January 2025",
+            "tech": [
+                "Angular",
+                "AngularJS",
+                "TypeScript",
+                "JavaScript ES6+",
+                "jQuery",
+                "C# .NET Core",
+                "Visual Studio",
+                "UiPath RPA",
+                "Git",
+                "Azure DevOps",
+                "RESTful Web APIs",
+                "SQL Server",
+                "Entity Framework",
+                "Azure Cloud Services"
+            ],
+            "projects": [
+                {
+                    "name": "UK Ministry of Defence (UK MOD)",
+                    "description": "Collaborated on asset-tracking and defense data-management applications within required security controls."
+                },
+                {
+                    "name": "NHTSA Crash Data Acquisition Network (CDAN)",
+                    "description": "Built a web-based data collection platform for NHTSA's Crash Investigation Sampling System (CISS), replacing NASS to modernize crash data collection."
+                },
+                {
+                    "name": "Police Accident Reports (PARs)",
+                    "description": "Built UiPath robotic process automation applications to download, scan, digitize, and upload Police Accident Reports for analysis."
+                },
+                {
+                    "name": "U.S. Air Mobility Command (AMC)",
+                    "description": "Developed an application to read, parse, and store streamed cargo data for logistics tracking."
+                }
+            ]
+        },
+        {
+            "company": "The CCS Companies - Norwood, MA",
+            "role": "Senior Programmer/Analyst",
+            "date": "December 2009 – October 2013",
+            "tech": [
+                "C# .NET Framework",
+                "VB6/VB.NET",
+                "RESTful Web Services",
+                "Windows Desktop Applications",
+                "T-SQL/SQL Server",
+                "Visual Studio",
+                "XML/XSLT",
+                "COM Interop",
+                "LINQ/Lambda Expressions",
+                "Entity Framework",
+                "jQuery",
+                "ASP.NET MVC"
+            ],
+            "tasks": [
+                "Developed applications for email delivery, bounce-back analysis, data cleansing, and reporting.",
+                "Built a web-based telephony integration using third-party APIs to let customer service agents initiate calls from an application."
+            ]
+        },
+        {
+            "company": "John Hancock Financial - Boston, MA",
+            "role": "Software Developer",
+            "date": "April 2005 – November 2009",
+            "tech": [
+                "C# .NET Framework",
+                "VB6/VB.NET",
+                "ASP.NET Web Forms",
+                "ADO.NET",
+                "Adobe PDF Generation",
+                "SOAP Web Services",
+                "T-SQL/SQL Server",
+                "Visual Studio",
+                "Data Dynamics ActiveReports",
+                "CSS3",
+                "XML/XSLT",
+                "Active-X Controls",
+                "COM Components",
+                "jQuery",
+                "JavaScript"
+            ],
+            "tasks": [
+                "Developed mathematical and actuarial systems for Long Term Care insurance rate generation and presentation.",
+                "Built reporting and PDF-generation features for automated rate sheets and policy documents."
+            ]
+        },
+        {
+            "company": "Virtual Research Associates (VRA) - Weston, MA",
+            "role": "Software Engineer (Part-Time while at John Hancock)",
+            "date": "2007/2008",
+            "tech": [
+                "C# .NET Framework",
+                "VB6",
+                "ASP.NET Web Forms",
+                "ADO.NET",
+                "T-SQL/SQL Server 2005",
+                "Visual Studio 2005",
+                "XML/XSLT",
+                "Email Parsing Libraries"
+            ],
+            "tasks": [
+                "Consulted on-site at the Joint Research Centre (European Commission / European Union) in Ispra, Italy with African Union stakeholders on software system integration.",
+                "Migrated legacy VB/ASP applications to C#/.NET and SQL Server, and developed an application to parse email and PST data."
+            ]
+        }
+    ],
+    "earlier_experience": [
+        {
+            "company": "OneSource, Inc. - Concord, MA",
+            "role": "Senior Software Engineer",
+            "description": "Built C#/ASP.NET applications to transform data into XML for SQL Server storage and developed an Adobe plugin to generate XML from PDF documents."
+        },
+        {
+            "company": "Fidelity Investments - Merrimack, NH",
+            "role": "Web Developer (Contractor)",
+            "description": "Maintained brokerage applications, .NET Smart Client tools, and web services supporting Fidelity account setup."
+        },
+        {
+            "company": "The Gillette Company - Boston, MA",
+            "role": "Programmer / Information Analyst",
+            "description": "Migrated department systems from DOS applications and hardware to modern Windows environments, automated shave-test analysis using statistical best-fit modeling, and implemented a telephone data-retrieval system."
+        },
+        {
+            "company": "The Boston Globe - Boston, MA",
+            "role": "Programmer (Part-Time Consultant)",
+            "description": "Developed a photographic application enabling field photographers to manage and transmit images via FTP."
+        },
+        {
+            "company": "Boston College High School - Boston, MA",
+            "role": "Mathematics & Computer Science Teacher",
+            "description": "Taught high school mathematics (algebra, geometry, trigonometry, and advanced mathematics) and Pascal computer science."
+        }
+    ],
+    "additional_training_education": [
+        "Microsoft Certified Professional 2.0 (MCP)",
+        "Microsoft Certified Application Developer (MCAD)",
+        "Microsoft Certified Technology Specialist (MCTS)",
+        "Microsoft Certified Professional Developer (MCPD)",
+        "Microsoft Exams 70-315, 70-316, 70-320, 70-528, 70-536, 70-547"
+    ],
+    "salary_expectations": {
+        "answers": [
+            "Flexible on compensation. Open to contract, part-time, and full-time rates that fit the role and schedule.",
+            "Compensation is flexible and open for discussion based on responsibilities, hours, and engagement type."
+        ]
+    },
+    "availability_and_start_date": {
+        "answers": [
+            "Available for contract, part-time, and full-time work.",
+            "Start date is negotiable.",
+            "Prefer ongoing or project-based engineering work rather than a one-off advisory-only engagement."
+        ]
+    },
+    "remote_work_preferences": {
+        "answers": [
+            "Based in Concord, Massachusetts.",
+            "Will go into the office several days per week.",
+            "Cambridge, MA and Lowell, MA are a good fit, as is nearby Greater Boston / MetroWest.",
+            "Hybrid and on-site are welcome. Fully remote-only is optional, not required."
+        ]
+    },
+    "faq_responses": {
+        "availability_engagement": {
+            "keywords": ["part time", "part-time", "contract", "contractor", "consulting", "full time", "full-time", "hours", "schedule", "available", "availability", "start date", "when can you start"],
+            "response": "I am open to contract, part-time, and full-time software engineering work. Start date is negotiable. I prefer hands-on building with Angular, .NET, Firebase, and applied AI, and I am happy to join an existing team."
+        },
+        "location_commute": {
+            "keywords": ["where", "location", "Concord", "Cambridge", "Lowell", "Boston", "Massachusetts", "MA", "commute", "office", "on-site", "onsite", "hybrid", "remote", "relocate"],
+            "response": "I live in Concord, MA. I will go into the office several days per week. Cambridge and Lowell are a good fit, as is nearby Greater Boston / MetroWest. Hybrid and on-site are welcome; I am not limited to fully remote roles."
+        },
+        "compensation": {
+            "keywords": ["salary", "pay", "compensation", "rate", "hourly", "bill rate", "money", "cost", "budget", "expensive"],
+            "response": "I am open to discussing compensation based on the role, scope, hours, and engagement type."
+        },
+        "age_related": {
+            "keywords": ["age", "how old", "birth date", "birth year", "when were you born", "born in", "years old", "date of birth", "DOB", "birthday"],
+            "response": "I don't include my age on my resume. I bring extensive software engineering experience and keep my focus on current skills, recent work, and the needs of the role."
+        },
+        "career_passion": {
+            "keywords": ["love", "passion", "what do you do", "career", "enjoy", "motivation", "what drives you"],
+            "response": "I enjoy building software that solves practical problems. My experience spans application development, data-intensive systems, and integrations, and I continue to use current tools such as AI coding assistants and Gemini in a portfolio project."
+        },
+        "experience_longevity": {
+            "keywords": ["years of experience", "how long", "experience level", "seniority", "career length"],
+            "response": "I bring decades of professional software development experience across legacy modernization, web applications, data-intensive systems, and cloud services, alongside recent hands-on work with Angular, Firebase, and a Gemini-powered RAG portfolio project."
+        },
+        "ai_leadership": {
+            "keywords": ["AI", "artificial intelligence", "machine learning", "ML", "AI tools", "AI leader", "AI expertise", "AI experience"],
+            "response": "My recent applied-AI work is a personal Angular and Firebase resume chatbot. It uses Gemini to generate answers, with text embeddings stored in Firestore and cosine-similarity ranking to retrieve relevant resume content. I also use Cursor IDE and GitHub Copilot as development assistants."
+        },
+        "technology_evolution": {
+            "keywords": ["adapt", "pivot", "change", "evolution", "stay current", "learn new", "keep up", "modern", "cutting edge"],
+            "response": "My work has included legacy modernization, web application development, cloud services, and now applied generative AI. I continue to learn new tools while grounding my work in software fundamentals and practical problem-solving."
+        },
+        "future_outlook": {
+            "keywords": ["future", "retirement", "planning ahead", "long term", "next steps", "goals", "ambition"],
+            "response": "I am interested in continuing hands-on software development, including applied AI work, with a local team. I am open to contract, part-time, and full-time opportunities."
+        }
+    },
+    "professional_philosophy": {
+        "core_values": [
+            "Coding and solving complex business problems using a wide variety of technologies is what I do and absolutely love",
+            "I've successfully pivoted with technological changes for decades, staying current while building deep expertise",
+            "Uses AI coding assistants and has built a Gemini-powered RAG portfolio project",
+            "Values maintainable software, practical problem-solving, and continuous learning",
+            "Continuous learning and adaptation while maintaining strong fundamentals is key to long-term success"
+        ],
+        "ai_adoption": [
+            "AI-assisted development with Cursor IDE and GitHub Copilot",
+            "Gemini API integration in a personal portfolio application",
+            "Embeddings, Firestore storage, cosine-similarity retrieval, and retrieval-augmented generation"
+        ]
+    }
+}
