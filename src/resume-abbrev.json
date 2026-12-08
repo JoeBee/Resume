@@ -21,7 +21,7 @@
     },
     "summary": {
         "technical_skills_experience": [
-            "Senior software engineer with extensive experience delivering data-intensive applications for government, defense, transportation, insurance, financial services, and enterprise teams.",
+            "Senior software engineer with extensive experience delivering data-intensive applications for government, defense, transportation, insurance, financial services, and enterprise teams, including 11+ years as a federal contractor for the U.S. Dept. of Transportation.",
             "Combines full-stack engineering in Angular, TypeScript, C#/.NET, SQL Server, Azure, and Firebase with a quantitative foundation (M.S. in Scientific Computing, B.A. in Mathematics) applied to actuarial modeling, statistical analysis, and data-processing systems.",
             "Recent hands-on AI work includes a personal Angular and Firebase portfolio chatbot using the Gemini API, text embeddings, Firestore-stored vectors, cosine-similarity retrieval, and retrieval-augmented generation (RAG), alongside daily AI-assisted development with Cursor IDE and GitHub Copilot."
         ],
@@ -43,7 +43,7 @@
             "AI-assisted development (Cursor IDE, GitHub Copilot, Claude)",
             "Gemini API integration in a portfolio application",
             "Retrieval-augmented generation (RAG)",
-            "Text embeddings, Firestore storage, and cosine-similarity retrieval",
+            "Text embeddings & cosine-similarity search in Firestore",
             "Grounded prompts using retrieved source content",
             "AI-assisted code drafting, review, and debugging"
         ],
@@ -155,7 +155,7 @@
     ],
     "professional_experience": [
         {
-            "company": "Hi Marine Company - Remote",
+            "company": "Hi Marine Company (Remote)",
             "role": "Senior Software Engineer (Part-Time Contractor)",
             "date": "January 2025 – Present",
             "tech": [
@@ -179,7 +179,7 @@
             ]
         },
         {
-            "company": "U.S. Dept. of Transportation - Cambridge, MA (Federal Contractor)",
+            "company": "U.S. Dept. of Transportation, Cambridge, MA (Federal Contractor)",
             "role": "Senior Software Engineer · Public Trust Clearance",
             "date": "October 2013 – January 2025",
             "tech": [
@@ -218,7 +218,7 @@
             ]
         },
         {
-            "company": "The CCS Companies - Norwood, MA",
+            "company": "The CCS Companies, Norwood, MA",
             "role": "Senior Programmer/Analyst",
             "date": "December 2009 – October 2013",
             "tech": [
@@ -241,7 +241,7 @@
             ]
         },
         {
-            "company": "John Hancock Financial - Boston, MA",
+            "company": "John Hancock Financial, Boston, MA",
             "role": "Software Developer",
             "date": "April 2005 – November 2009",
             "tech": [
@@ -256,7 +256,7 @@
                 "Data Dynamics ActiveReports",
                 "CSS3",
                 "XML/XSLT",
-                "Active-X Controls",
+                "ActiveX Controls",
                 "COM Components",
                 "jQuery",
                 "JavaScript"
@@ -267,7 +267,7 @@
             ]
         },
         {
-            "company": "Virtual Research Associates (VRA) - Weston, MA",
+            "company": "Virtual Research Associates (VRA), Weston, MA",
             "role": "Software Engineer (Part-Time while at John Hancock)",
             "date": "2007/2008",
             "tech": [
@@ -288,33 +288,33 @@
     ],
     "earlier_experience": [
         {
-            "company": "OneSource, Inc. - Concord, MA",
+            "company": "OneSource, Inc., Concord, MA",
             "role": "Senior Software Engineer",
             "description": "Built C#/ASP.NET applications to transform data into XML for SQL Server storage and developed an Adobe plugin to generate XML from PDF documents."
         },
         {
-            "company": "Fidelity Investments - Merrimack, NH",
+            "company": "Fidelity Investments, Merrimack, NH",
             "role": "Web Developer (Contractor)",
             "description": "Maintained brokerage applications, .NET Smart Client tools, and web services supporting Fidelity account setup."
         },
         {
-            "company": "The Gillette Company - Boston, MA",
+            "company": "The Gillette Company, Boston, MA",
             "role": "Programmer / Information Analyst",
             "description": "Migrated department systems from DOS applications and hardware to modern Windows environments, automated shave-test analysis using statistical best-fit modeling, and implemented a telephone data-retrieval system."
         },
         {
-            "company": "The Boston Globe - Boston, MA",
+            "company": "The Boston Globe, Boston, MA",
             "role": "Programmer (Part-Time Consultant)",
             "description": "Developed a photographic application enabling field photographers to manage and transmit images via FTP."
         },
         {
-            "company": "Boston College High School - Boston, MA",
+            "company": "Boston College High School, Boston, MA",
             "role": "Mathematics & Computer Science Teacher",
             "description": "Taught high school mathematics (algebra, geometry, trigonometry, and advanced mathematics) and Pascal computer science."
         }
     ],
     "additional_training_education": [
-        "Microsoft Certified Professional 2.0 (MCP)",
+        "Microsoft Certified Professional (MCP)",
         "Microsoft Certified Application Developer (MCAD)",
         "Microsoft Certified Technology Specialist (MCTS)",
         "Microsoft Certified Professional Developer (MCPD)",

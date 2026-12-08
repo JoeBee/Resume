@@ -1,4 +1,4 @@
-# Joseph H. Beyer — Interactive Resume & RAG Chatbot
+# Joseph H. Beyer – Interactive Resume & RAG Chatbot
 
 **Live Site:** [https://joebeyerresume.web.app](https://joebeyerresume.web.app)
 

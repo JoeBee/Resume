@@ -26,7 +26,12 @@
             "assets": [
               "src/favicon.ico",
               "src/assets",
-              "src/resume-abbrev.json"
+              "src/resume-abbrev.json",
+              {
+                "glob": "{robots.txt,sitemap.xml,rss.xml,browserconfig.xml}",
+                "input": "public",
+                "output": "/"
+              }
             ],
             "styles": [
               "src/styles.scss"

@@ -53,7 +53,11 @@ dist
 
 # Gatsby files
 .cache/
-public
+public/*
+!public/robots.txt
+!public/sitemap.xml
+!public/rss.xml
+!public/browserconfig.xml
 
 # Storybook build outputs
 .out

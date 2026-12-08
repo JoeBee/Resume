@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Joseph H. Beyer – Senior Software Engineer</title>
+    <description>Professional resume and portfolio updates for Joseph H. Beyer, Senior Software Engineer specializing in full-stack web development, .NET, Angular, and applied AI.</description>
+    <link>https://joebeyerresume.web.app/</link>
+    <language>en-US</language>
+    <copyright>Copyright 2026 Joseph H. Beyer</copyright>
+    <managingEditor>Joe@bcjj.com (Joseph H. Beyer)</managingEditor>
+    <webMaster>Joe@bcjj.com (Joseph H. Beyer)</webMaster>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    <ttl>60</ttl>
+    <image>
+      <url>https://joebeyerresume.web.app/assets/JoeProfileLinkedIn.jpg</url>
+      <title>Joseph H. Beyer – Senior Software Engineer</title>
+      <link>https://joebeyerresume.web.app/</link>
+      <width>1200</width>
+      <height>630</height>
+    </image>
+    <atom:link href="https://joebeyerresume.web.app/rss.xml" rel="self" type="application/rss+xml"/>
+    
+    <item>
+      <title>Professional Resume – Joseph H. Beyer</title>
+      <description>Senior Software Engineer experienced in Angular, TypeScript, C#/.NET, Firebase, Gemini, RAG, and AI-assisted development.</description>
+      <link>https://joebeyerresume.web.app/</link>
+      <guid isPermaLink="true">https://joebeyerresume.web.app/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Professional</category>
+      <category>Software Engineering</category>
+      <category>Resume</category>
+    </item>
+    
+    <item>
+      <title>Contact Information</title>
+      <description>Get in touch with Joseph H. Beyer for software engineering opportunities, consulting, or collaboration.</description>
+      <link>https://joebeyerresume.web.app/contact</link>
+      <guid isPermaLink="true">https://joebeyerresume.web.app/contact</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Contact</category>
+      <category>Professional</category>
+    </item>
+    
+  </channel>
+</rss>

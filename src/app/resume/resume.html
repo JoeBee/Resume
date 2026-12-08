@@ -194,7 +194,7 @@
         <div class="education-header">
           <mat-icon class="education-icon">school</mat-icon>
           <div class="education-details">
-            <strong>{{ edu.degree }}</strong> - {{ edu.school }}<br>
+            <strong>{{ edu.degree }}</strong> – {{ edu.school }}<br>
             @if (edu.date) {
               <span class="text-muted">{{ edu.date }}<br></span>
             }
@@ -222,7 +222,7 @@
         <div class="job-header">
           <mat-icon class="job-icon">work</mat-icon>
           <div class="job-details">
-            <strong>{{ job.title || job.role }}</strong> - {{ job.company }}@if (job.address) {
+            <strong>{{ job.title || job.role }}</strong> – {{ job.company }}@if (job.address) {
             <span>, {{
             job.address }}</span>
             }<br>
@@ -273,7 +273,7 @@
           <div class="job-header">
             <mat-icon class="job-icon">work_outline</mat-icon>
             <div class="job-details">
-              <strong>{{ role.role }}</strong> - {{ role.company }}
+              <strong>{{ role.role }}</strong> – {{ role.company }}
             </div>
           </div>
           <p>{{ role.description }}</p>

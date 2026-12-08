@@ -42,7 +42,7 @@ export class Chatbot implements OnInit, OnDestroy {
     "What industries has Joe worked in?",
     "What are Joe's biggest achievements?",
     "Does Joe have a portfolio or GitHub?",
-    "What is Joe's management experience?"
+    "Tell me about Joe's U.S. DOT work"
   ];
 
   // Show only first 4 questions initially on mobile
