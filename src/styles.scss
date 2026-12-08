@@ -3,49 +3,52 @@
 /* Import minimal Material theme styles */
 @import '@angular/material/prebuilt-themes/indigo-pink.css';
 
-/* Import Google Fonts via CDN for better performance */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+/* Import Google Fonts via CDN for crisp developer typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 
-/* Modern color palette and design system */
+/* Modern developer color palette and design system */
 :root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
   /* Primary Colors */
   --primary-color: #1d4ed8;
   --primary-light: #3b82f6;
-  --primary-dark: #1e40af;
-  --primary-gradient: #1d4ed8;
+  --primary-dark: #0f172a;
+  --primary-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #1d4ed8 100%);
 
   /* Secondary Colors */
-  --secondary-color: #f59e0b;
-  --secondary-light: #fbbf24;
-  --secondary-dark: #d97706;
+  --secondary-color: #0284c7;
+  --secondary-light: #38bdf8;
+  --secondary-dark: #0369a1;
 
   /* Accent Colors */
   --accent-color: #475569;
   --accent-light: #64748b;
-  --accent-dark: #334155;
+  --accent-dark: #1e293b;
 
   /* Neutral Colors */
-  --text-primary: #1f2937;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
   --background-primary: #ffffff;
-  --background-secondary: #f8fafc;
-  --background-tertiary: #f1f5f9;
-  --border-color: #dbe2ea;
-  --border-light: #e8edf3;
+  --background-secondary: #f1f5f9;
+  --background-tertiary: #e2e8f0;
+  --border-color: #cbd5e1;
+  --border-light: #e2e8f0;
 
   /* Status Colors */
   --success-color: #10b981;
   --warning-color: #f59e0b;
   --error-color: #ef4444;
-  --info-color: #3b82f6;
+  --info-color: #0ea5e9;
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.05);
+  --shadow-lg: 0 12px 24px -6px rgb(15 23 42 / 0.12), 0 4px 10px -4px rgb(15 23 42 / 0.06);
+  --shadow-xl: 0 20px 35px -8px rgb(15 23 42 / 0.18), 0 8px 14px -6px rgb(15 23 42 / 0.08);
 
   /* Border Radius */
   --radius-sm: 0.375rem;
@@ -63,10 +66,15 @@
 }
 
 body {
-  font-family: 'Roboto', Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   margin: 0;
   padding: 0;
-  background: var(--background-secondary);
+  background-color: #f1f5f9;
+  background-image:
+    radial-gradient(rgba(30, 64, 175, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #e8eef7 0%, #f4f7fb 280px, #f8fafc 100%);
+  background-size: 24px 24px, 100% 100%;
+  background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.6;
   font-weight: 400;
@@ -194,60 +202,63 @@ mat-icon {
 
 /* Skill Chips and Tags */
 .skill-chip {
-  display: inline-block;
-  padding: var(--space-xs) var(--space-sm);
-  margin: var(--space-xs);
-  background: var(--background-primary);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.72rem;
+  margin: 0.15rem;
+  background: #f8fafc;
   color: var(--text-primary);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  font-size: 0.875rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
   font-weight: 500;
-  transition: all 0.2s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   box-shadow: var(--shadow-sm);
   cursor: default;
 }
 
 .skill-chip:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary-color);
+  border-color: var(--primary-light);
 }
 
 .skill-chip.ai-ml {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1e3a8a;
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #3730a3;
 }
 
 .skill-chip.frontend {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1e3a8a;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+  color: #075985;
 }
 
 .skill-chip.backend {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1e3a8a;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
 }
 
 .skill-chip.cloud {
   background: #eff6ff;
   border-color: #bfdbfe;
-  color: #1e3a8a;
+  color: #1e40af;
 }
 
 .skill-chip.automation {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1e3a8a;
+  background: #fef3c7;
+  border-color: #fde68a;
+  color: #92400e;
 }
 
 .skill-chip.tools {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1e3a8a;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
 }
 
 // Achievements Section
@@ -315,32 +326,32 @@ mat-icon {
 /* Enhanced Card Styles */
 .modern-card {
   background: var(--background-primary);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
   border: 1px solid var(--border-light);
-  transition: all 0.3s ease;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
   overflow: hidden;
 }
 
 .modern-card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
 }
 
 /* Section Headers with Icons */
 .section-header {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: 0.5rem !important;
-  padding-bottom: var(--space-sm);
+  gap: 0.65rem;
+  margin-bottom: 1rem !important;
+  padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--border-light);
 }
 
 .section-header h4 {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 

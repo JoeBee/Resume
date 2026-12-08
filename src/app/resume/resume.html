@@ -5,25 +5,34 @@
         <img [src]="resume.profile.image" alt="Profile" class="profile-image" />
       </div>
       <div class="contact-info">
-        <h2 class="mt-2">{{ resume.profile.name }}</h2>
+        <div class="dev-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Software Developer · Concord, MA</span>
+        </div>
+        <h1 class="hero-name">{{ resume.profile.name }}</h1>
         @if (resume.profile.headline) {
           <div class="headline">{{ resume.profile.headline }}</div>
         }
         @if (resume.profile.tagline) {
-          <div class="text-muted">{{ resume.profile.tagline }}</div>
+          <div class="hero-tagline">{{ resume.profile.tagline }}</div>
         }
-        <div class="text-muted">{{ resume.profile.address }}</div>
-        <div class="text-muted">{{ resume.profile.email }} | {{ resume.profile.phone }}</div>
-        <div class="text-muted d-flex flex-wrap align-items-center" style="gap: 1.5rem;">
-          <a [href]="'https://' + resume.profile.linkedin" target="_blank" rel="noopener noreferrer" class="contact-link">
+        <div class="hero-meta">
+          <span>{{ resume.profile.address }}</span>
+          <span class="meta-sep">·</span>
+          <a [href]="'mailto:' + resume.profile.email" class="hero-meta-link">{{ resume.profile.email }}</a>
+          <span class="meta-sep">·</span>
+          <span>{{ resume.profile.phone }}</span>
+        </div>
+        <div class="hero-actions">
+          <a [href]="'https://' + resume.profile.linkedin" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-secondary">
             <mat-icon>link</mat-icon> LinkedIn
           </a>
           @if (resume.profile.github) {
-            <a [href]="'https://' + resume.profile.github" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <a [href]="'https://' + resume.profile.github" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-secondary">
               <mat-icon>code</mat-icon> GitHub
             </a>
           }
-          <a mat-raised-button class="print-resume-button" href="assets/Joseph%20Beyer%20Resume.pdf" download="Joseph Beyer Resume.pdf">
+          <a class="hero-btn hero-btn-primary print-resume-button" href="assets/Joseph%20Beyer%20Resume.pdf" download="Joseph Beyer Resume.pdf">
             <mat-icon>description</mat-icon> Download Resume (PDF)
           </a>
         </div>
@@ -226,7 +235,7 @@
             <span>, {{
             job.address }}</span>
             }<br>
-            <span class="text-muted">{{ job.date }}</span>
+            <span class="job-date-pill">{{ job.date }}</span>
           </div>
         </div>
         @if (job.tech) {

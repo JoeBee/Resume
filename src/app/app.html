@@ -1,10 +1,75 @@
-<mat-toolbar color="primary">
-  <span class="me-4" style="font-weight: 500; font-size: 1.3rem;">Joseph H. Beyer</span>
-</mat-toolbar>
-<mat-tab-group class="custom-tabs" [selectedIndex]="selectedTabIndex" (selectedIndexChange)="onTabChange($event)">
-  <mat-tab label="Resume"></mat-tab>
-  <mat-tab label="Contact"></mat-tab>
-</mat-tab-group>
-<div class="container">
+@if (showSplash()) {
+  <div
+    class="splash-overlay"
+    [class.exiting]="splashExiting()"
+    (click)="dismissSplash()"
+    role="dialog"
+    aria-label="Welcome splash screen"
+  >
+    <div class="splash-grid" aria-hidden="true"></div>
+    <div class="splash-card" (click)="$event.stopPropagation()">
+      <div class="terminal-chrome">
+        <div class="terminal-dots" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot amber"></span>
+          <span class="dot green"></span>
+        </div>
+        <span class="terminal-filename">joseph-beyer.ts</span>
+        <button type="button" class="splash-skip" (click)="dismissSplash()">Skip</button>
+      </div>
+
+      <div class="terminal-body">
+        <div class="code-line line-1">
+          <span class="ln">1</span>
+          <span class="kw">const</span> <span class="var">engineer</span> = <span class="str">"Joseph H. Beyer"</span>;
+        </div>
+        <div class="code-line line-2">
+          <span class="ln">2</span>
+          <span class="kw">const</span> <span class="var">role</span> = <span class="str">"Senior Software Engineer"</span>;
+        </div>
+        <div class="code-line line-3">
+          <span class="ln">3</span>
+          <span class="kw">const</span> <span class="var">stack</span> = [<span class="str">"Angular"</span>, <span class="str">"C# / .NET"</span>, <span class="str">"Applied AI"</span>];
+        </div>
+        <div class="terminal-status">
+          <span class="prompt">&gt;</span> loading interactive resume<span class="cursor" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="splash-progress" aria-hidden="true">
+        <div class="splash-progress-bar"></div>
+      </div>
+    </div>
+    <div class="splash-hint">Click anywhere or press Esc to enter</div>
+  </div>
+}
+
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <a class="brand" routerLink="/">
+      <span class="brand-badge">&lt;JB /&gt;</span>
+      <span class="brand-text">
+        <span class="brand-name">Joseph H. Beyer</span>
+        <span class="brand-sub">Senior Software Engineer</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a
+        class="nav-pill"
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Resume
+      </a>
+      <a class="nav-pill" routerLink="/contact" routerLinkActive="active">
+        Contact
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="container app-main">
   <router-outlet></router-outlet>
-</div>
+</main>
