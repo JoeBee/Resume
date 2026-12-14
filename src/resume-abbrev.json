@@ -27,12 +27,14 @@
         ],
         "next_great_challenge": "Seeking hands-on software engineering work with a local team, including contract, part-time, and hybrid/on-site opportunities near Concord, Cambridge, or Lowell.",
         "key_strengths": [
+            "Creative, self-directed builder who originates product ideas and designs, develops, and ships end-to-end web, mobile, and AI-powered applications.",
             "Hands-on full-stack development, from translating business requirements through implementation, modernization, and support.",
-            "Practical experience integrating Gemini API, text embeddings, and vector search in a personal RAG portfolio application.",
+            "Practical experience integrating Gemini API, text embeddings, and vector search in live AI-powered web applications.",
             "Strong analytical foundation in mathematics and scientific computing; experienced in actuarial modeling and statistical analysis.",
             "Collaborative communicator experienced working directly with government, defense, financial-services, international, and business stakeholders."
         ],
         "hobbies": [
+            "Conceiving and building original mobile apps & games (including kids' apps)",
             "Astronomy",
             "Speed chess with friends and family",
             "Pickleball"
@@ -93,11 +95,53 @@
     "selected_projects": [
         {
             "name": "Resume Q&A Chatbot",
-            "type": "Personal portfolio project",
+            "type": "Personal portfolio & RAG project",
             "url": "https://joebeyerresume.web.app",
             "repo": "https://github.com/JoeBee/Resume",
             "description": "Built an Angular and Firebase resume application with an interactive RAG chatbot that retrieves relevant resume chunks using Gemini text embeddings stored in Firestore and cosine-similarity ranking, then generates grounded answers via the Gemini API.",
             "tech": ["Angular 21", "TypeScript", "Firebase Hosting & Firestore", "Gemini API", "Embeddings", "RAG"]
+        },
+        {
+            "name": "Hi Marine Invoicing",
+            "type": "Production client web application",
+            "url": "https://himarine-invoicing.web.app",
+            "description": "Designed and built interactively with maritime supply stakeholders to automate vessel provisioning workflows: captain RFQ quote generation, multi-tab supplier price comparisons (.xlsm), split Excel/PDF invoicing generated client-side so sensitive files stay local, and a searchable Firestore audit trail.",
+            "tech": ["Angular 21", "TypeScript", "RxJS", "ExcelJS", "SheetJS", "JSZip", "Firebase Hosting, Firestore & Cloud Functions"]
+        },
+        {
+            "name": "Jason Pratt Music",
+            "type": "Client musician website & PWA",
+            "url": "https://jasonprattmusic.com/",
+            "description": "Designed and launched the official website for musician Jason Pratt featuring upcoming shows, YouTube videos, hosted MP3 samples, and booking contact, structured for clean JSON-driven updates with no build step and offline PWA support.",
+            "tech": ["HTML5", "CSS3", "Vanilla JavaScript", "JSON", "Service Worker (PWA)", "GitHub Pages"]
+        },
+        {
+            "name": "Spirit Animal Detector",
+            "type": "Interactive kids' photo & drawing PWA",
+            "url": "https://joebee.github.io/SpiritAnimalApp/",
+            "description": "Kid-friendly, privacy-first PWA where you snap a photo and watch one of 18 hand-sketched spirit animals draw itself over your face. Supports 18 languages, synthesized Web Audio sounds, spoken names for pre-readers, touch/pinch alignment, share cards with a built-in QR code, and offline use with all photos kept on-device.",
+            "tech": ["HTML5", "CSS3", "Vanilla JavaScript", "Web Audio API", "SpeechSynthesis", "Service Worker (PWA)", "GitHub Pages"]
+        },
+        {
+            "name": "History Daily",
+            "type": "Creative AI trivia PWA",
+            "url": "https://history-daily.com/",
+            "description": "Conceived and built an installable daily history trivia game delivering 5 fresh questions each day across rotating categories, using Google Gemini via Firebase Cloud Functions for server-side question generation and AI partial-credit grading with explanations, dark/light mode, and scorecard sharing.",
+            "tech": ["Angular", "Angular Material", "TypeScript", "Google Gemini API", "Firebase Cloud Functions & Firestore", "PWA"]
+        },
+        {
+            "name": "Citizenship Daily",
+            "type": "Independent daily quiz PWA",
+            "url": "https://citizenship-daily-ef3e3.web.app/",
+            "description": "Created a daily U.S. Citizenship quiz web app (5 questions per day) inspired by daily puzzle games, with scheduled midnight Firebase Cloud Functions generating fresh question sets, saved progress, streaks, score statistics, dark mode, and shareable results.",
+            "tech": ["Angular 20", "TypeScript", "RxJS", "Firebase Hosting, Firestore & Cloud Functions", "PWA"]
+        },
+        {
+            "name": "Joe's Races",
+            "type": "Personal running archive PWA",
+            "url": "https://joebee.github.io/Races/",
+            "description": "Built a zero-dependency offline PWA archiving 250 running events (including 242 marathons and ultras) with sortable desktop columns, expandable mobile cards, live search, synced filters, video links, and a swipe-friendly photo lightbox.",
+            "tech": ["HTML5", "CSS3", "Vanilla JavaScript", "JSON", "Service Worker (PWA)", "GitHub Pages"]
         }
     ],
     "key_achievements": [
@@ -162,7 +206,11 @@
                 "Angular",
                 "TypeScript",
                 "Angular Material",
+                "RxJS",
                 "JavaScript ES6+",
+                "ExcelJS",
+                "SheetJS",
+                "JSZip",
                 "GitHub",
                 "Cursor IDE",
                 "GitHub Copilot",
@@ -173,9 +221,10 @@
                 "Responsive Web Design"
             ],
             "tasks": [
+                "Partnered interactively with stakeholders to build Hi Marine Invoicing (himarine-invoicing.web.app), a production Angular 21 and Firebase app automating maritime RFQ quotes, supplier comparisons (.xlsm), split Excel/PDF invoicing, and Firestore audit history.",
                 "Developed a web-based Angular application with Material Design components, integrating the vesseltracker.com API for ship and fleet management.",
                 "Used Cursor IDE and GitHub Copilot to assist with implementation, code review, refactoring, and debugging.",
-                "Deployed the application on Google Firebase Hosting and built backend features with Firestore and Firebase Cloud Functions."
+                "Deployed applications on Google Firebase Hosting and built backend features with Cloud Firestore and Firebase Cloud Functions."
             ]
         },
         {
@@ -290,27 +339,68 @@
         {
             "company": "OneSource, Inc., Concord, MA",
             "role": "Senior Software Engineer",
+            "tech": ["C#", "ASP.NET", "Adobe PDF", "Web Services", "T-SQL / SQL Server", "Visual Studio .NET", "ASP", "VB"],
             "description": "Built C#/ASP.NET applications to transform data into XML for SQL Server storage and developed an Adobe plugin to generate XML from PDF documents."
         },
         {
             "company": "Fidelity Investments, Merrimack, NH",
             "role": "Web Developer (Contractor)",
+            "tech": ["C#", "WinForms", "ASP.NET Web Forms", ".NET Smart Client", "SQL", "Visual Studio .NET", "ASP", "VB"],
             "description": "Maintained brokerage applications, .NET Smart Client tools, and web services supporting Fidelity account setup."
+        },
+        {
+            "company": "Surebridge Inc., Bedford, NH",
+            "role": ".NET Developer (Contractor)",
+            "tech": ["C#", "JavaScript", "SQL Server", "ASP.NET Web Forms", "Visual Studio .NET", "ASP", "VB"],
+            "description": "Developed a web application for a Boston financial brokerage client."
+        },
+        {
+            "company": "Systems Engineering Inc., Waltham, MA",
+            "role": "Software Engineer (Contractor)",
+            "tech": ["COM", "ASP", "SQL Server", "ADO", "VB / VBScript", "JavaScript", "Visual SourceSafe"],
+            "description": "Developed across all tiers of a data-entry and reporting web application for the Massachusetts Department of Developmental Services (formerly DMR)."
+        },
+        {
+            "company": "Optasite, Worcester, MA",
+            "role": "Software Developer",
+            "tech": ["Visual Basic", "VB.NET", "ASP.NET", "ADO", "COM", "Oracle", "Crystal Reports", "Visual Studio .NET"],
+            "description": "Built applications for gathering and maintaining cell-tower field data."
+        },
+        {
+            "company": "Cahners / eLogic, Cambridge, MA",
+            "role": "Application & Web Developer",
+            "tech": [".NET / ASPX", "ASP", "Visual Basic", "VBA", "COM", "SQL Server 7.0", "MS Access", "XML / XSLT", "JavaScript", "HTML"],
+            "description": "Performed XML/XSLT content migration and XML/DTD validation, built a web-based bug-tracking application, and supported online magazine management and customer demonstrations."
+        },
+        {
+            "company": "Phase Forward, Waltham, MA",
+            "role": "Application Engineer",
+            "tech": ["VBScript", "VBA", "XML", "MS Excel", "HTML"],
+            "description": "Designed and developed the InForm clinical data software application through direct customer collaboration."
         },
         {
             "company": "The Gillette Company, Boston, MA",
             "role": "Programmer / Information Analyst",
+            "tech": ["Visual Basic", "VBA", "MS Excel", "MS Access", "Teleform / Softex Scanning", "Math & Statistics"],
             "description": "Migrated department systems from DOS applications and hardware to modern Windows environments, automated shave-test analysis using statistical best-fit modeling, and implemented a telephone data-retrieval system."
         },
         {
             "company": "The Boston Globe, Boston, MA",
-            "role": "Programmer (Part-Time Consultant)",
+            "role": "Programmer (Part-Time Consultant while at Gillette)",
+            "tech": ["Visual Basic", "FTP", "ActiveX", "Adobe Photoshop"],
             "description": "Developed a photographic application enabling field photographers to manage and transmit images via FTP."
         },
         {
             "company": "Boston College High School, Boston, MA",
             "role": "Mathematics & Computer Science Teacher",
+            "tech": ["Pascal", "Trigonometry / Advanced Mathematics", "Geometry", "Algebra"],
             "description": "Taught high school mathematics (algebra, geometry, trigonometry, and advanced mathematics) and Pascal computer science."
+        },
+        {
+            "company": "Process Design Sciences, Chelmsford, MA",
+            "role": "Programmer / Analyst",
+            "tech": ["MicroCal Origin", "FoxPro", "SQL"],
+            "description": "Applied mathematical modeling and database query tools to analyze work process flow in the insurance industry."
         }
     ],
     "additional_training_education": [

@@ -8,6 +8,17 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
 import { SeoService } from '../services/seo.service';
 
+type ResumeSectionKey =
+  | 'availability'
+  | 'summary'
+  | 'experience'
+  | 'earlierExperience'
+  | 'projects'
+  | 'technical'
+  | 'achievements'
+  | 'education'
+  | 'training';
+
 @Component({
   selector: 'app-resume',
   standalone: true,
@@ -19,6 +30,28 @@ export class Resume implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly seoService = inject(SeoService);
   readonly resumeData = signal<any>(null);
+  readonly sectionExpanded = signal<Record<ResumeSectionKey, boolean>>({
+    availability: true,
+    summary: true,
+    experience: true,
+    earlierExperience: false,
+    projects: false,
+    technical: true,
+    achievements: true,
+    education: true,
+    training: true
+  });
+
+  isSectionExpanded(key: ResumeSectionKey): boolean {
+    return this.sectionExpanded()[key];
+  }
+
+  toggleSection(key: ResumeSectionKey) {
+    this.sectionExpanded.update(state => ({
+      ...state,
+      [key]: !state[key]
+    }));
+  }
 
   ngOnInit() {
     this.http.get('/resume-abbrev.json').subscribe(data => {

@@ -65,6 +65,14 @@ export class DataPreparationService {
                     metadata: { section: 'summary', category: 'strengths', type: 'overview' }
                 });
             }
+
+            if (Array.isArray(resumeData.summary.hobbies) && resumeData.summary.hobbies.length > 0) {
+                chunks.push({
+                    id: 'summary_interests',
+                    content: `Interests: ${resumeData.summary.hobbies.join(', ')}`,
+                    metadata: { section: 'summary', category: 'interests', type: 'overview' }
+                });
+            }
         }
 
         // Technical skills - organized by category (supports both current and legacy schemas)

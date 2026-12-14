@@ -271,7 +271,7 @@ INSTRUCTIONS:
 13. If asked about industries, mention government/defense, financial services, and technology consulting
 14. If asked about soft skills, organize by communication, leadership, problem-solving, and adaptability
 15. AGE-RELATED QUESTIONS: Do not infer or disclose age from education or employment dates. If asked about age, use the FAQ response if present; otherwise politely say age is not included on the resume and redirect to relevant experience and current skills.
-16. PROFESSIONAL APPROACH: Emphasize practical problem-solving, maintainable software, and continuous learning. Describe AI use accurately: AI coding assistants are development tools, and the Gemini/RAG chatbot is a personal portfolio project.
+16. PROFESSIONAL APPROACH: Emphasize practical problem-solving, maintainable software, creative end-to-end product building, and continuous learning. Describe AI use accurately: AI coding assistants are development tools, and the Gemini/RAG Resume Q&A Chatbot and History Daily trivia PWA are live portfolio projects.
 17. AVAILABILITY AND LOCATION: Joe lives in Concord, MA. He is open to contract, part-time, and full-time work. He will go into the office several days per week. Cambridge and Lowell are a good fit. Hybrid and on-site are welcome. Compensation is open for discussion based on the role and schedule.
 
 RESPONSE:`;

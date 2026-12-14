@@ -38,270 +38,437 @@
     </mat-card>
     @if (resume.availability) {
       <mat-card class="modern-card resume-section availability-card">
-        <div class="section-header">
-          <mat-icon class="section-icon">work_history</mat-icon>
-          <h4>{{ resume.availability.title }}</h4>
-        </div>
-        <ul class="availability-list">
-          @for (item of resume.availability.items; track item) {
-            <li>{{ item }}</li>
-          }
-        </ul>
+        <button
+          type="button"
+          class="collapsible-section-header"
+          [class.collapsed-bare]="!isSectionExpanded('availability')"
+          (click)="toggleSection('availability')"
+          [attr.aria-expanded]="isSectionExpanded('availability')"
+          aria-controls="availability-content"
+        >
+          <div class="collapsible-header-left">
+            <mat-icon class="section-icon">work_history</mat-icon>
+            <h4>{{ resume.availability.title }}</h4>
+          </div>
+          <div class="collapsible-header-right">
+            <span class="toggle-label">{{ isSectionExpanded('availability') ? 'Collapse' : 'Expand' }}</span>
+            <mat-icon class="collapse-chevron" [class.expanded]="isSectionExpanded('availability')">expand_more</mat-icon>
+          </div>
+        </button>
+        @if (isSectionExpanded('availability')) {
+          <div id="availability-content" class="collapsible-body">
+            <ul class="availability-list">
+              @for (item of resume.availability.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        }
       </mat-card>
     }
     <mat-card class="modern-card resume-section summary-section">
-      <div class="section-header">
-        <mat-icon class="section-icon">person</mat-icon>
-        <h4>Summary</h4>
-      </div>
-      <ul>
-        @for (item of resume.summary.technical_skills_experience; track item) {
-          <li>{{ item }}</li>
-        }
-      </ul>
-      <div><strong>Looking for:</strong> {{ resume.summary.next_great_challenge }}</div>
-      <div><strong>Key Strengths:</strong>
-      <ul>
-        @for (item of resume.summary.key_strengths; track item) {
-          <li>{{ item }}</li>
-        }
-      </ul>
-    </div>
-    <div><strong>Interests:</strong> {{ resume.summary.hobbies.join(', ') }}</div>
-  </mat-card>
-  <mat-card class="modern-card resume-section technical-section">
-    <div class="section-header">
-      <mat-icon class="section-icon">code</mat-icon>
-      <h4>Technical Summary</h4>
-    </div>
-    <div class="skill-category">
-      <h5><mat-icon>psychology</mat-icon> Applied AI & AI-Assisted Development</h5>
-      <div class="skill-chips">
-        @for (skill of resume.technical_summary.ai_ml_leadership; track skill) {
-          <span class="skill-chip ai-ml">{{ skill
-          }}</span>
-        }
-      </div>
-    </div>
-    <div class="skill-category">
-      <h5><mat-icon>computer</mat-icon> Frontend Development</h5>
-      <div class="skill-chips">
-        @for (skill of resume.technical_summary.frontend_development; track skill) {
-          <span class="skill-chip frontend">{{
-            skill
-          }}</span>
-        }
-      </div>
-    </div>
-    <div class="skill-category">
-      <h5><mat-icon>dns</mat-icon> Backend Development</h5>
-      <div class="skill-chips">
-        @for (skill of resume.technical_summary.backend_development; track skill) {
-          <span class="skill-chip backend">{{
-            skill
-          }}</span>
-        }
-      </div>
-    </div>
-    <div class="skill-category">
-      <h5><mat-icon>cloud_queue</mat-icon> Cloud & DevOps</h5>
-      <div class="skill-chips">
-        @for (skill of resume.technical_summary.cloud_devops; track skill) {
-          <span class="skill-chip cloud">{{ skill
-          }}</span>
-        }
-      </div>
-    </div>
-    <div class="skill-category">
-      <h5><mat-icon>smart_toy</mat-icon> Automation Tools</h5>
-      <div class="skill-chips">
-        @for (skill of resume.technical_summary.automation_tools; track skill) {
-          <span class="skill-chip automation">{{
-            skill
-          }}</span>
-        }
-      </div>
-    </div>
-    <div class="skill-category">
-      <h5><mat-icon>settings</mat-icon> Development Tools</h5>
-      <div class="skill-chips">
-        @for (skill of resume.technical_summary.development_tools; track skill) {
-          <span class="skill-chip tools">{{ skill
-          }}</span>
-        }
-      </div>
-    </div>
-  </mat-card>
-  @if (resume.selected_projects?.length) {
-    <mat-card class="modern-card resume-section project-section">
-      <div class="section-header">
-        <mat-icon class="section-icon">psychology</mat-icon>
-        <h4>Selected Project</h4>
-      </div>
-      @for (project of resume.selected_projects; track project) {
-        <div class="professional-experience">
-          <div class="job-header">
-            <div class="job-details">
-              <strong>{{ project.name }}</strong> · {{ project.type }}
-            </div>
-          </div>
-          <p>{{ project.description }}</p>
-          @if (project.url || project.repo) {
-            <div class="d-flex flex-wrap mb-2" style="gap: 1.25rem;">
-              @if (project.url) {
-                <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="contact-link">
-                  <mat-icon>open_in_new</mat-icon> Live App
-                </a>
-              }
-              @if (project.repo) {
-                <a [href]="project.repo" target="_blank" rel="noopener noreferrer" class="contact-link">
-                  <mat-icon>code</mat-icon> Source on GitHub
-                </a>
-              }
-            </div>
-          }
-          <div class="skill-chips">
-            @for (tech of project.tech; track tech) {
-              <span class="skill-chip">{{ tech }}</span>
+      <button
+        type="button"
+        class="collapsible-section-header"
+        [class.collapsed-bare]="!isSectionExpanded('summary')"
+        (click)="toggleSection('summary')"
+        [attr.aria-expanded]="isSectionExpanded('summary')"
+        aria-controls="summary-content"
+      >
+        <div class="collapsible-header-left">
+          <mat-icon class="section-icon">person</mat-icon>
+          <h4>Summary</h4>
+        </div>
+        <div class="collapsible-header-right">
+          <span class="toggle-label">{{ isSectionExpanded('summary') ? 'Collapse' : 'Expand' }}</span>
+          <mat-icon class="collapse-chevron" [class.expanded]="isSectionExpanded('summary')">expand_more</mat-icon>
+        </div>
+      </button>
+      @if (isSectionExpanded('summary')) {
+        <div id="summary-content" class="collapsible-body">
+          <ul>
+            @for (item of resume.summary.technical_skills_experience; track item) {
+              <li>{{ item }}</li>
             }
+          </ul>
+          <div><strong>Looking for:</strong> {{ resume.summary.next_great_challenge }}</div>
+          <div><strong>Key Strengths:</strong>
+            <ul>
+              @for (item of resume.summary.key_strengths; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
           </div>
+          <div><strong>Interests:</strong> {{ resume.summary.hobbies.join(', ') }}</div>
         </div>
       }
     </mat-card>
-  }
-  <mat-card class="modern-card resume-section achievements-section">
-    <div class="section-header">
-      <mat-icon class="section-icon">emoji_events</mat-icon>
-      <h4>Key Achievements</h4>
-    </div>
-    @for (category of resume.key_achievements; track category) {
-      <div class="achievement-category">
-        <h5 class="achievement-category-title">
-          <mat-icon class="category-icon">{{ getCategoryIcon(category.category) }}</mat-icon>
-          {{ category.category }}
-        </h5>
-        <ul class="achievement-list">
-          @for (achievement of category.achievements; track achievement) {
-            <li class="achievement-item">
-              <mat-icon class="achievement-icon">check_circle</mat-icon>
-              {{ achievement }}
-            </li>
-          }
-        </ul>
-      </div>
-    }
-  </mat-card>
-  <mat-card class="modern-card resume-section education-section">
-    <div class="section-header">
-      <mat-icon class="section-icon">school</mat-icon>
-      <h4>Education</h4>
-    </div>
-    @for (edu of resume.education; track edu) {
-      <div class="mb-2 education-item">
-        <div class="education-header">
-          <mat-icon class="education-icon">school</mat-icon>
-          <div class="education-details">
-            <strong>{{ edu.degree }}</strong> – {{ edu.school }}<br>
-            @if (edu.date) {
-              <span class="text-muted">{{ edu.date }}<br></span>
-            }
-            @if (edu.address) {
-              <span>{{ edu.address }}</span>
-            }
-            @if (edu.gpa) {
-              <span> | {{ edu.gpa }}</span>
-            }
-            @if (edu.notes) {
-              <span> | {{ edu.notes }}</span>
-            }
-          </div>
+    <mat-card class="modern-card resume-section technical-section">
+      <button
+        type="button"
+        class="collapsible-section-header"
+        [class.collapsed-bare]="!isSectionExpanded('technical')"
+        (click)="toggleSection('technical')"
+        [attr.aria-expanded]="isSectionExpanded('technical')"
+        aria-controls="technical-content"
+      >
+        <div class="collapsible-header-left">
+          <mat-icon class="section-icon">code</mat-icon>
+          <h4>Technical Summary</h4>
         </div>
-      </div>
-    }
-  </mat-card>
-  <mat-card class="modern-card resume-section experience-section">
-    <div class="section-header">
-      <mat-icon class="section-icon">work</mat-icon>
-      <h4>Professional Experience</h4>
-    </div>
-    @for (job of resume.professional_experience; track job) {
-      <div class="professional-experience">
-        <div class="job-header">
-          <mat-icon class="job-icon">work</mat-icon>
-          <div class="job-details">
-            <strong>{{ job.title || job.role }}</strong> – {{ job.company }}@if (job.address) {
-            <span>, {{
-            job.address }}</span>
-            }<br>
-            <span class="job-date-pill">{{ job.date }}</span>
-          </div>
+        <div class="collapsible-header-right">
+          <span class="toggle-label">{{ isSectionExpanded('technical') ? 'Collapse' : 'Expand' }}</span>
+          <mat-icon class="collapse-chevron" [class.expanded]="isSectionExpanded('technical')">expand_more</mat-icon>
         </div>
-        @if (job.tech) {
-          <div class="job-tech">
-            <strong>Technologies:</strong>
+      </button>
+      @if (isSectionExpanded('technical')) {
+        <div id="technical-content" class="collapsible-body">
+          <div class="skill-category">
+            <h5><mat-icon>psychology</mat-icon> Applied AI & AI-Assisted Development</h5>
             <div class="skill-chips">
-              @for (tech of job.tech; track tech) {
-                <span class="skill-chip">{{ tech }}</span>
+              @for (skill of resume.technical_summary.ai_ml_leadership; track skill) {
+                <span class="skill-chip ai-ml">{{ skill }}</span>
               }
             </div>
           </div>
-        }
-        @if (job.tasks) {
-          <span>
-            <strong>Tasks:</strong>
-            <ul>
-              @for (t of job.tasks; track t) {
-                <li>{{ t }}</li>
+          <div class="skill-category">
+            <h5><mat-icon>computer</mat-icon> Frontend Development</h5>
+            <div class="skill-chips">
+              @for (skill of resume.technical_summary.frontend_development; track skill) {
+                <span class="skill-chip frontend">{{ skill }}</span>
               }
-            </ul>
-          </span>
-        }
-        @if (job.projects) {
-          <span>
-            <strong>Projects:</strong>
-            <ul>
-              @for (p of job.projects; track p) {
-                <li><strong>{{ p.name }}:</strong> {{ p.description }}</li>
-              }
-            </ul>
-          </span>
-        }
-      </div>
-    }
-  </mat-card>
-  @if (resume.earlier_experience?.length) {
-    <mat-card class="modern-card resume-section experience-section">
-      <div class="section-header">
-        <mat-icon class="section-icon">history</mat-icon>
-        <h4>Additional & Earlier Experience</h4>
-      </div>
-      @for (role of resume.earlier_experience; track role) {
-        <div class="professional-experience">
-          <div class="job-header">
-            <mat-icon class="job-icon">work_outline</mat-icon>
-            <div class="job-details">
-              <strong>{{ role.role }}</strong> – {{ role.company }}
             </div>
           </div>
-          <p>{{ role.description }}</p>
+          <div class="skill-category">
+            <h5><mat-icon>dns</mat-icon> Backend Development</h5>
+            <div class="skill-chips">
+              @for (skill of resume.technical_summary.backend_development; track skill) {
+                <span class="skill-chip backend">{{ skill }}</span>
+              }
+            </div>
+          </div>
+          <div class="skill-category">
+            <h5><mat-icon>cloud_queue</mat-icon> Cloud & DevOps</h5>
+            <div class="skill-chips">
+              @for (skill of resume.technical_summary.cloud_devops; track skill) {
+                <span class="skill-chip cloud">{{ skill }}</span>
+              }
+            </div>
+          </div>
+          <div class="skill-category">
+            <h5><mat-icon>smart_toy</mat-icon> Automation Tools</h5>
+            <div class="skill-chips">
+              @for (skill of resume.technical_summary.automation_tools; track skill) {
+                <span class="skill-chip automation">{{ skill }}</span>
+              }
+            </div>
+          </div>
+          <div class="skill-category">
+            <h5><mat-icon>settings</mat-icon> Development Tools</h5>
+            <div class="skill-chips">
+              @for (skill of resume.technical_summary.development_tools; track skill) {
+                <span class="skill-chip tools">{{ skill }}</span>
+              }
+            </div>
+          </div>
         </div>
       }
     </mat-card>
-  }
-  <mat-card class="modern-card resume-section training-section">
-    <div class="section-header">
-      <mat-icon class="section-icon">verified</mat-icon>
-      <h4>Additional Training & Education</h4>
-    </div>
-    <ul>
-      @for (item of resume.additional_training_education; track item) {
-        <li class="certification-item">
-          <mat-icon class="cert-icon">verified</mat-icon>
-          {{ item }}
-        </li>
+    @if (resume.selected_projects?.length) {
+      <mat-card class="modern-card resume-section project-section">
+        <button
+          type="button"
+          class="collapsible-section-header"
+          (click)="toggleSection('projects')"
+          [attr.aria-expanded]="isSectionExpanded('projects')"
+          aria-controls="selected-projects-content"
+        >
+          <div class="collapsible-header-left">
+            <mat-icon class="section-icon">psychology</mat-icon>
+            <h4>Selected Projects &amp; Creative Portfolio</h4>
+            <span class="project-count-pill">{{ resume.selected_projects.length }} live apps</span>
+          </div>
+          <div class="collapsible-header-right">
+            <span class="toggle-label">{{ isSectionExpanded('projects') ? 'Collapse' : 'Show all' }}</span>
+            <mat-icon class="collapse-chevron" [class.expanded]="isSectionExpanded('projects')">expand_more</mat-icon>
+          </div>
+        </button>
+
+        @if (!isSectionExpanded('projects')) {
+          <div class="projects-collapsed-preview">
+            @for (project of resume.selected_projects; track project.name) {
+              <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="project-preview-chip">
+                {{ project.name }}
+              </a>
+            }
+          </div>
+        } @else {
+          <div id="selected-projects-content" class="projects-expanded-list">
+            @for (project of resume.selected_projects; track project.name) {
+              <div class="professional-experience">
+                <div class="job-header">
+                  <div class="job-details">
+                    <strong>{{ project.name }}</strong> · {{ project.type }}
+                  </div>
+                </div>
+                <p>{{ project.description }}</p>
+                @if (project.url || project.repo) {
+                  <div class="d-flex flex-wrap mb-2" style="gap: 1.25rem;">
+                    @if (project.url) {
+                      <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="contact-link">
+                        <mat-icon>open_in_new</mat-icon> Live App
+                      </a>
+                    }
+                    @if (project.repo) {
+                      <a [href]="project.repo" target="_blank" rel="noopener noreferrer" class="contact-link">
+                        <mat-icon>code</mat-icon> Source on GitHub
+                      </a>
+                    }
+                  </div>
+                }
+                <div class="skill-chips">
+                  @for (tech of project.tech; track tech) {
+                    <span class="skill-chip">{{ tech }}</span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </mat-card>
+    }
+    <mat-card class="modern-card resume-section achievements-section">
+      <button
+        type="button"
+        class="collapsible-section-header"
+        [class.collapsed-bare]="!isSectionExpanded('achievements')"
+        (click)="toggleSection('achievements')"
+        [attr.aria-expanded]="isSectionExpanded('achievements')"
+        aria-controls="achievements-content"
+      >
+        <div class="collapsible-header-left">
+          <mat-icon class="section-icon">emoji_events</mat-icon>
+          <h4>Key Achievements</h4>
+        </div>
+        <div class="collapsible-header-right">
+          <span class="toggle-label">{{ isSectionExpanded('achievements') ? 'Collapse' : 'Expand' }}</span>
+          <mat-icon class="collapse-chevron" [class.expanded]="isSectionExpanded('achievements')">expand_more</mat-icon>
+        </div>
+      </button>
+      @if (isSectionExpanded('achievements')) {
+        <div id="achievements-content" class="collapsible-body">
+          @for (category of resume.key_achievements; track category) {
+            <div class="achievement-category">
+              <h5 class="achievement-category-title">
+                <mat-icon class="category-icon">{{ getCategoryIcon(category.category) }}</mat-icon>
+                {{ category.category }}
+              </h5>
+              <ul class="achievement-list">
+                @for (achievement of category.achievements; track achievement) {
+                  <li class="achievement-item">
+                    <mat-icon class="achievement-icon">check_circle</mat-icon>
+                    {{ achievement }}
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
       }
-    </ul>
-  </mat-card>
+    </mat-card>
+    <mat-card class="modern-card resume-section education-section">
+      <button
+        type="button"
+        class="collapsible-section-header"
+        [class.collapsed-bare]="!isSectionExpanded('education')"
+        (click)="toggleSection('education')"
+        [attr.aria-expanded]="isSectionExpanded('education')"
+        aria-controls="education-content"
+      >
+        <div class="collapsible-header-left">
+          <mat-icon class="section-icon">school</mat-icon>
+          <h4>Education</h4>
+        </div>
+        <div class="collapsible-header-right">
+          <span class="toggle-label">{{ isSectionExpanded('education') ? 'Collapse' : 'Expand' }}</span>
+          <mat-icon class="collapse-chevron" [class.expanded]="isSectionExpanded('education')">expand_more</mat-icon>
+        </div>
+      </button>
+      @if (isSectionExpanded('education')) {
+        <div id="education-content" class="collapsible-body">
+          @for (edu of resume.education; track edu) {
+            <div class="mb-2 education-item">
+              <div class="education-header">
+                <mat-icon class="education-icon">school</mat-icon>
+                <div class="education-details">
+                  <strong>{{ edu.degree }}</strong> – {{ edu.school }}<br>
+                  @if (edu.date) {
+                    <span class="text-muted">{{ edu.date }}<br></span>
+                  }
+                  @if (edu.address) {
+                    <span>{{ edu.address }}</span>
+                  }
+                  @if (edu.gpa) {
+                    <span> | {{ edu.gpa }}</span>
+                  }
+                  @if (edu.notes) {
+                    <span> | {{ edu.notes }}</span>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </mat-card>
+    <mat-card class="modern-card resume-section experience-section">
+      <button
+        type="button"
+        class="collapsible-section-header"
+        [class.collapsed-bare]="!isSectionExpanded('experience')"
+        (click)="toggleSection('experience')"
+        [attr.aria-expanded]="isSectionExpanded('experience')"
+        aria-controls="experience-content"
+      >
+        <div class="collapsible-header-left">
+          <mat-icon class="section-icon">work</mat-icon>
+          <h4>Professional Experience</h4>
+          <span class="project-count-pill">{{ resume.professional_experience.length }} roles</span>
+        </div>
+        <div class="collapsible-header-right">
+          <span class="toggle-label">{{ isSectionExpanded('experience') ? 'Collapse' : 'Show all' }}</span>
+          <mat-icon class="collapse-chevron" [class.expanded]="isSectionExpanded('experience')">expand_more</mat-icon>
+        </div>
+      </button>
+      @if (isSectionExpanded('experience')) {
+        <div id="experience-content" class="collapsible-body">
+          @for (job of resume.professional_experience; track job) {
+            <div class="professional-experience">
+              <div class="job-header">
+                <mat-icon class="job-icon">work</mat-icon>
+                <div class="job-details">
+                  <strong>{{ job.title || job.role }}</strong> – {{ job.company }}@if (job.address) {
+                  <span>, {{ job.address }}</span>
+                  }<br>
+                  <span class="job-date-pill">{{ job.date }}</span>
+                </div>
+              </div>
+              @if (job.tech) {
+                <div class="job-tech">
+                  <strong>Technologies:</strong>
+                  <div class="skill-chips">
+                    @for (tech of job.tech; track tech) {
+                      <span class="skill-chip">{{ tech }}</span>
+                    }
+                  </div>
+                </div>
+              }
+              @if (job.tasks) {
+                <span>
+                  <strong>Tasks:</strong>
+                  <ul>
+                    @for (t of job.tasks; track t) {
+                      <li>{{ t }}</li>
+                    }
+                  </ul>
+                </span>
+              }
+              @if (job.projects) {
+                <span>
+                  <strong>Projects:</strong>
+                  <ul>
+                    @for (p of job.projects; track p) {
+                      <li><strong>{{ p.name }}:</strong> {{ p.description }}</li>
+                    }
+                  </ul>
+                </span>
+              }
+            </div>
+          }
+        </div>
+      }
+    </mat-card>
+    @if (resume.earlier_experience?.length) {
+      <mat-card class="modern-card resume-section experience-section">
+        <button
+          type="button"
+          class="collapsible-section-header"
+          (click)="toggleSection('earlierExperience')"
+          [attr.aria-expanded]="isSectionExpanded('earlierExperience')"
+          aria-controls="earlier-experience-content"
+        >
+          <div class="collapsible-header-left">
+            <mat-icon class="section-icon">history</mat-icon>
+            <h4>Additional &amp; Earlier Experience</h4>
+            <span class="project-count-pill">{{ resume.earlier_experience.length }} roles</span>
+          </div>
+          <div class="collapsible-header-right">
+            <span class="toggle-label">{{ isSectionExpanded('earlierExperience') ? 'Collapse' : 'Show all' }}</span>
+            <mat-icon class="collapse-chevron" [class.expanded]="isSectionExpanded('earlierExperience')">expand_more</mat-icon>
+          </div>
+        </button>
+
+        @if (!isSectionExpanded('earlierExperience')) {
+          <div class="projects-collapsed-preview">
+            @for (role of resume.earlier_experience; track role.company) {
+              <span class="project-preview-chip static-preview-chip">{{ role.company.split(',')[0] }}</span>
+            }
+          </div>
+        } @else {
+          <div id="earlier-experience-content" class="projects-expanded-list">
+            @for (role of resume.earlier_experience; track role.company) {
+              <div class="professional-experience">
+                <div class="job-header">
+                  <mat-icon class="job-icon">work_outline</mat-icon>
+                  <div class="job-details">
+                    <strong>{{ role.role }}</strong> – {{ role.company }}
+                  </div>
+                </div>
+                <p>{{ role.description }}</p>
+                @if (role.tech?.length) {
+                  <div class="skill-chips">
+                    @for (tech of role.tech; track tech) {
+                      <span class="skill-chip">{{ tech }}</span>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+      </mat-card>
+    }
+    <mat-card class="modern-card resume-section training-section">
+      <button
+        type="button"
+        class="collapsible-section-header"
+        [class.collapsed-bare]="!isSectionExpanded('training')"
+        (click)="toggleSection('training')"
+        [attr.aria-expanded]="isSectionExpanded('training')"
+        aria-controls="training-content"
+      >
+        <div class="collapsible-header-left">
+          <mat-icon class="section-icon">verified</mat-icon>
+          <h4>Additional Training &amp; Education</h4>
+        </div>
+        <div class="collapsible-header-right">
+          <span class="toggle-label">{{ isSectionExpanded('training') ? 'Collapse' : 'Expand' }}</span>
+          <mat-icon class="collapse-chevron" [class.expanded]="isSectionExpanded('training')">expand_more</mat-icon>
+        </div>
+      </button>
+      @if (isSectionExpanded('training')) {
+        <div id="training-content" class="collapsible-body">
+          <ul>
+            @for (item of resume.additional_training_education; track item) {
+              <li class="certification-item">
+                <mat-icon class="cert-icon">verified</mat-icon>
+                {{ item }}
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </mat-card>
 </div>
 }
 
