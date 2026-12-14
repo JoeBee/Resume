@@ -1,13 +1,11 @@
 @if (resumeData(); as resume) {
   <div class="resume-document">
     <mat-card class="modern-card resume-section resume-header contact-flex-container222">
-      <div class="profile-image-wrapper">
-        <img [src]="resume.profile.image" alt="Profile" class="profile-image" />
-      </div>
+      <div class="hero-banner-mobile" aria-hidden="true"></div>
       <div class="contact-info">
         <div class="dev-eyebrow">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Software Developer · Concord, MA</span>
+          <span>Senior Technologist · Engineering, AI &amp; Solutions · Concord, MA</span>
         </div>
         <h1 class="hero-name">{{ resume.profile.name }}</h1>
         @if (resume.profile.headline) {
@@ -310,6 +308,10 @@
 <app-chatbot></app-chatbot>
 
 <div class="scroll-arrows">
-  <button class="scroll-arrow up-arrow" (click)="scrollToTop()" aria-label="Scroll to top" title="Scroll to top"></button>
-  <button class="scroll-arrow down-arrow" (click)="scrollToBottom()" aria-label="Scroll to bottom" title="Scroll to bottom"></button>
+  <button type="button" class="scroll-arrow up-arrow" (click)="scrollToTop()" aria-label="Scroll to top" title="Scroll to top">
+    <mat-icon>keyboard_arrow_up</mat-icon>
+  </button>
+  <button type="button" class="scroll-arrow down-arrow" (click)="scrollToBottom()" aria-label="Scroll to bottom" title="Scroll to bottom">
+    <mat-icon>keyboard_arrow_down</mat-icon>
+  </button>
 </div>

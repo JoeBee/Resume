@@ -6,33 +6,38 @@
     role="dialog"
     aria-label="Welcome splash screen"
   >
-    <div class="splash-grid" aria-hidden="true"></div>
+    <div class="splash-ambient" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+    </div>
+
     <div class="splash-card" (click)="$event.stopPropagation()">
-      <div class="terminal-chrome">
-        <div class="terminal-dots" aria-hidden="true">
-          <span class="dot red"></span>
-          <span class="dot amber"></span>
-          <span class="dot green"></span>
-        </div>
-        <span class="terminal-filename">joseph-beyer.ts</span>
-        <button type="button" class="splash-skip" (click)="dismissSplash()">Skip</button>
+      <div class="splash-top">
+        <span class="splash-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Open to New Opportunities · Greater Boston
+        </span>
+        <button type="button" class="splash-skip" (click)="dismissSplash()">
+          Enter &rarr;
+        </button>
       </div>
 
-      <div class="terminal-body">
-        <div class="code-line line-1">
-          <span class="ln">1</span>
-          <span class="kw">const</span> <span class="var">engineer</span> = <span class="str">"Joseph H. Beyer"</span>;
+      <div class="splash-body">
+        <h1 class="splash-name">Joseph H. Beyer</h1>
+        <p class="splash-subtitle">
+          Technology &amp; Engineering · Applied AI · Data &amp; Systems Solutions
+        </p>
+
+        <div class="splash-pillars" aria-label="Areas of expertise and roles">
+          <span class="pillar pillar-1"><span class="pillar-dot" aria-hidden="true"></span>Software &amp; Systems Architecture</span>
+          <span class="pillar pillar-2"><span class="pillar-dot" aria-hidden="true"></span>Applied AI &amp; Process Automation</span>
+          <span class="pillar pillar-3"><span class="pillar-dot" aria-hidden="true"></span>Data, Analytics &amp; Modeling</span>
+          <span class="pillar pillar-4"><span class="pillar-dot" aria-hidden="true"></span>Technical Consulting &amp; Modernization</span>
+          <span class="pillar pillar-5"><span class="pillar-dot" aria-hidden="true"></span>Cross-Functional Leadership</span>
         </div>
-        <div class="code-line line-2">
-          <span class="ln">2</span>
-          <span class="kw">const</span> <span class="var">role</span> = <span class="str">"Senior Software Engineer"</span>;
-        </div>
-        <div class="code-line line-3">
-          <span class="ln">3</span>
-          <span class="kw">const</span> <span class="var">stack</span> = [<span class="str">"Angular"</span>, <span class="str">"C# / .NET"</span>, <span class="str">"Applied AI"</span>];
-        </div>
-        <div class="terminal-status">
-          <span class="prompt">&gt;</span> loading interactive resume<span class="cursor" aria-hidden="true"></span>
+
+        <div class="splash-footer">
+          <span>Open to contract, part-time, full-time &amp; consulting roles · Hybrid &amp; on-site welcome</span>
         </div>
       </div>
 
@@ -40,7 +45,8 @@
         <div class="splash-progress-bar"></div>
       </div>
     </div>
-    <div class="splash-hint">Click anywhere or press Esc to enter</div>
+
+    <div class="splash-hint">Click anywhere or press Esc to view resume</div>
   </div>
 }
 
@@ -50,7 +56,7 @@
       <span class="brand-badge">&lt;JB /&gt;</span>
       <span class="brand-text">
         <span class="brand-name">Joseph H. Beyer</span>
-        <span class="brand-sub">Senior Software Engineer</span>
+        <span class="brand-sub">Engineering · Applied AI · Solutions</span>
       </span>
     </a>
 

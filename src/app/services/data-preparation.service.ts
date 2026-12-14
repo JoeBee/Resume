@@ -186,6 +186,15 @@ export class DataPreparationService {
             });
         }
 
+        // Additional training & certifications
+        if (Array.isArray(resumeData.additional_training_education) && resumeData.additional_training_education.length > 0) {
+            chunks.push({
+                id: 'additional_training',
+                content: `Certifications and Additional Training: ${resumeData.additional_training_education.join(', ')}`,
+                metadata: { section: 'education', category: 'training', type: 'certifications' }
+            });
+        }
+
         // Key achievements (supports both categorized objects and flat string arrays)
         if (Array.isArray(resumeData.key_achievements) && resumeData.key_achievements.length > 0) {
             if (typeof resumeData.key_achievements[0] === 'string') {

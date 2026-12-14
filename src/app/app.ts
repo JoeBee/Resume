@@ -21,8 +21,8 @@ export class App implements OnInit, OnDestroy {
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    const holdMs = prefersReducedMotion ? 450 : 2800;
-    const fadeMs = prefersReducedMotion ? 200 : 1150;
+    const holdMs = prefersReducedMotion ? 450 : 3000;
+    const fadeMs = prefersReducedMotion ? 200 : 750;
 
     this.exitTimer = setTimeout(() => {
       this.splashExiting.set(true);

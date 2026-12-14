@@ -51,32 +51,50 @@
     box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.24), 0 16px 32px rgba(0, 0, 0, 0.45);
 }
 
+.hero-banner-mobile {
+    display: none;
+}
+
 mat-card.contact-flex-container222 {
     display: flex !important;
     align-items: center !important;
-    gap: 2rem !important;
-    padding: 2rem !important;
+    justify-content: flex-start !important;
+    gap: 1.5rem !important;
+    padding: 2rem 2.25rem !important;
+    min-height: 270px;
     flex-direction: row !important;
     position: relative;
-    background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1d4ed8 100%) !important;
-    border: 1px solid rgba(56, 189, 248, 0.25) !important;
+    overflow: hidden;
+    background-color: #061826 !important;
+    background-image: url('/assets/linkedin-banner.jpg') !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: 18% top !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
     color: #f8fafc !important;
-    box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.32) !important;
+    box-shadow: 0 16px 36px -8px rgba(6, 24, 38, 0.4) !important;
 }
 
 mat-card.contact-flex-container222::before {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background: linear-gradient(
+        90deg,
+        rgba(6, 20, 34, 0.92) 0%,
+        rgba(6, 20, 34, 0.84) 46%,
+        rgba(6, 20, 34, 0.5) 60%,
+        rgba(6, 20, 34, 0) 72%
+    );
     pointer-events: none;
+    z-index: 0;
 }
 
 mat-card.contact-flex-container222 .mat-mdc-card-content {
     display: flex !important;
     align-items: center !important;
-    gap: 2rem !important;
+    justify-content: flex-start !important;
+    gap: 1.5rem !important;
     padding: 0 !important;
     flex-direction: row !important;
     width: 100% !important;
@@ -89,8 +107,9 @@ mat-card.contact-flex-container222 .mat-mdc-card-content {
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    flex: 1;
-    min-width: 250px;
+    flex: 0 1 62%;
+    max-width: 62%;
+    min-width: 0;
     text-align: left;
     position: relative;
     z-index: 1;
@@ -396,40 +415,64 @@ mat-card ul:last-child {
 
 .scroll-arrows {
     position: fixed;
-    right: 20px;
+    right: 18px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    z-index: 1000;
+    gap: 0.75rem;
+    z-index: 1050;
 }
 
 .scroll-arrow {
-    width: 0;
-    height: 0;
-    background: none;
-    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    border: 2px solid #0284c7;
     padding: 0;
     cursor: pointer;
-    transition: all 0.3s ease;
-    opacity: 0.4;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28), 0 0 0 2px rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    opacity: 0.94;
+
+    mat-icon {
+        font-size: 28px;
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+    }
 
     &:hover {
-        opacity: 0.8;
-        transform: scale(1.2);
+        opacity: 1;
+        background: #0284c7;
+        color: #ffffff;
+        border-color: #ffffff;
+        transform: scale(1.08);
+        box-shadow: 0 8px 20px rgba(2, 132, 199, 0.42), 0 0 0 2px rgba(255, 255, 255, 0.9);
     }
 
-    &.up-arrow {
-        border-left: 12px solid transparent;
-        border-right: 12px solid transparent;
-        border-bottom: 20px solid var(--primary-color);
+    &:focus-visible {
+        outline: 3px solid #38bdf8;
+        outline-offset: 2px;
+    }
+}
+
+// Medium desktop / tablet adjustment so text never overlaps portrait
+@media (max-width: 960px) and (min-width: 769px) {
+    mat-card.contact-flex-container222 {
+        background-position: 38% top !important;
+        padding: 1.75rem !important;
     }
 
-    &.down-arrow {
-        border-left: 12px solid transparent;
-        border-right: 12px solid transparent;
-        border-top: 20px solid var(--primary-color);
+    .contact-info {
+        flex: 0 1 58%;
+        max-width: 58%;
     }
 }
 
@@ -453,24 +496,40 @@ mat-card ul:last-child {
 
     mat-card.contact-flex-container222 {
         flex-direction: column !important;
-        gap: 1.25rem !important;
-        padding: 1.5rem 1.15rem !important;
+        gap: 0 !important;
+        padding: 0 !important;
+        min-height: auto;
+        background: linear-gradient(180deg, #061826 0%, #0b2638 100%) !important;
+    }
+
+    mat-card.contact-flex-container222::before {
+        display: none;
     }
 
     mat-card.contact-flex-container222 .mat-mdc-card-content {
         flex-direction: column !important;
-        gap: 1.25rem !important;
+        gap: 0 !important;
     }
 
-    .profile-image {
-        width: 104px;
-        height: 104px;
+    .hero-banner-mobile {
+        display: block;
+        width: 100%;
+        height: 150px;
+        margin-bottom: 0 !important;
+        background: #061826 url('/assets/linkedin-banner.jpg') no-repeat;
+        background-size: cover;
+        background-position: 70% top;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.25);
     }
 
     .contact-info {
         align-items: center;
         text-align: center;
-        min-width: auto;
+        flex: 1 1 auto;
+        max-width: 100%;
+        width: 100%;
+        padding: 1.25rem 1.15rem 1.4rem;
+        margin-bottom: 0 !important;
 
         .hero-name {
             font-size: 1.55rem;
@@ -484,19 +543,17 @@ mat-card ul:last-child {
 
     .scroll-arrows {
         right: 10px;
-        gap: 1rem;
+        gap: 0.6rem;
 
         .scroll-arrow {
-            &.up-arrow {
-                border-left: 20px solid transparent;
-                border-right: 20px solid transparent;
-                border-bottom: 35px solid var(--primary-color);
-            }
+            width: 38px;
+            height: 38px;
 
-            &.down-arrow {
-                border-left: 20px solid transparent;
-                border-right: 20px solid transparent;
-                border-top: 35px solid var(--primary-color);
+            mat-icon {
+                font-size: 24px;
+                width: 24px;
+                height: 24px;
+                line-height: 24px;
             }
         }
     }
@@ -536,9 +593,8 @@ mat-card ul:last-child {
 }
 
 @media (max-width: 600px) {
-    mat-card.contact-flex-container222 {
-        flex-direction: column !important;
-        gap: 1rem !important;
+    .hero-banner-mobile {
+        height: 135px;
     }
 
     .contact-info {
@@ -558,16 +614,14 @@ mat-card ul:last-child {
         right: 8px;
 
         .scroll-arrow {
-            &.up-arrow {
-                border-left: 18px solid transparent;
-                border-right: 18px solid transparent;
-                border-bottom: 32px solid var(--primary-color);
-            }
+            width: 36px;
+            height: 36px;
 
-            &.down-arrow {
-                border-left: 18px solid transparent;
-                border-right: 18px solid transparent;
-                border-top: 32px solid var(--primary-color);
+            mat-icon {
+                font-size: 22px;
+                width: 22px;
+                height: 22px;
+                line-height: 22px;
             }
         }
     }
@@ -582,22 +636,17 @@ mat-card ul:last-child {
 
 // Landscape orientation adjustments
 @media (max-width: 768px) and (orientation: landscape) {
-    mat-card.contact-flex-container222 {
-        flex-direction: row !important;
-        gap: 1rem !important;
-    }
-
-    .profile-image {
-        width: 80px;
-        height: 80px;
+    .hero-banner-mobile {
+        height: 120px;
     }
 
     .contact-info {
         text-align: left;
         align-items: flex-start;
 
-        h2 {
-            font-size: 1.2rem;
+        .hero-meta,
+        .hero-actions {
+            justify-content: flex-start;
         }
     }
 }
@@ -782,6 +831,7 @@ mat-card ul:last-child {
     }
 
     .profile-image-wrapper,
+    .hero-banner-mobile,
     .print-resume-button,
     .scroll-arrows,
     app-chatbot {
