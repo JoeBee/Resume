@@ -7,6 +7,16 @@ import { MatCardModule } from '@angular/material/card';
 import { environment } from '../../environments/environment';
 import { VectorSearchService } from '../services/vector-search.service';
 
+export interface ChatMessage {
+  id: number;
+  from: 'user' | 'bot';
+  text: string;
+  timestamp: Date;
+  type?: 'text' | 'suggestion';
+  streaming?: boolean;
+  meta?: string;
+}
+
 @Component({
   selector: 'app-chatbot',
   standalone: true,
@@ -20,9 +30,12 @@ export class Chatbot implements OnInit, OnDestroy {
   @ViewChild('messagesContainer') messagesContainer!: ElementRef;
   readonly showChat = signal(false);
   userInput = '';
-  readonly messages = signal<{ from: 'user' | 'bot', text: string, timestamp?: Date, type?: 'text' | 'suggestion' }[]>([]);
+  readonly messages = signal<ChatMessage[]>([]);
   readonly loading = signal(false);
   readonly typing = signal(false);
+  readonly streaming = signal(false);
+  private nextMessageId = 1;
+  private streamTimer: ReturnType<typeof setInterval> | null = null;
   private readonly maxQuestionLength = 500;
   private readonly minRequestIntervalMs = 2000;
   private lastRequestTime = 0;
@@ -100,8 +113,65 @@ export class Chatbot implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.stopStreaming();
     // Ensure body scroll is restored when component is destroyed
     document.body.style.overflow = '';
+  }
+
+  private stopStreaming() {
+    if (this.streamTimer !== null) {
+      clearInterval(this.streamTimer);
+      this.streamTimer = null;
+    }
+    if (this.streaming()) {
+      this.streaming.set(false);
+      this.messages.update(list =>
+        list.map(m => (m.streaming ? { ...m, streaming: false } : m))
+      );
+    }
+  }
+
+  private streamBotMessage(fullText: string, meta?: string) {
+    this.stopStreaming();
+
+    const id = this.nextMessageId++;
+    const tokens = fullText.match(/\S+\s*/g) ?? [fullText];
+    const message: ChatMessage = {
+      id,
+      from: 'bot',
+      text: '',
+      timestamp: new Date(),
+      type: 'text',
+      streaming: true,
+      meta
+    };
+
+    this.messages.update(list => [...list, message]);
+    this.streaming.set(true);
+    this.scrollToBottom();
+
+    // Fast, smooth reveal: ~24ms per word, capped so long answers still feel snappy
+    let index = 0;
+    const stepMs = tokens.length > 80 ? 14 : tokens.length > 40 ? 18 : 24;
+
+    this.streamTimer = setInterval(() => {
+      index += 1;
+      const done = index >= tokens.length;
+      const nextText = done ? fullText : tokens.slice(0, index).join('');
+
+      this.messages.update(list =>
+        list.map(m => (m.id === id ? { ...m, text: nextText, streaming: !done } : m))
+      );
+      this.scrollToBottom(true);
+
+      if (done) {
+        if (this.streamTimer !== null) {
+          clearInterval(this.streamTimer);
+          this.streamTimer = null;
+        }
+        this.streaming.set(false);
+      }
+    }, stepMs);
   }
 
   toggleChat() {
@@ -112,7 +182,7 @@ export class Chatbot implements OnInit, OnDestroy {
       document.body.style.overflow = 'hidden';
       setTimeout(() => {
         this.chatInput?.nativeElement?.focus();
-        this.scrollToBottom();
+        this.scrollToBottom(true);
       });
 
       // Add welcome message if this is the first time opening
@@ -126,26 +196,28 @@ export class Chatbot implements OnInit, OnDestroy {
   }
 
   addWelcomeMessage() {
-    const welcomeMessage = {
-      from: 'bot' as const,
-      text: "Hi! I'm Joe's Resume Bot. I can help you learn about Joe's experience, skills, and background. What would you like to know?",
-      timestamp: new Date(),
-      type: 'text' as const
-    };
-    this.messages.update(list => [...list, welcomeMessage]);
+    const welcomeText =
+      "Hi! I'm Joe's Resume Bot. Ask me about Joe's experience, architecture work, AI projects, or availability.";
+    this.streamBotMessage(welcomeText);
   }
 
-  scrollToBottom() {
-    setTimeout(() => {
+  scrollToBottom(immediate = false) {
+    const run = () => {
       if (this.messagesContainer) {
-        this.messagesContainer.nativeElement.scrollTop = this.messagesContainer.nativeElement.scrollHeight;
+        const el = this.messagesContainer.nativeElement as HTMLElement;
+        el.scrollTop = el.scrollHeight;
       }
-    }, 100);
+    };
+    if (immediate) {
+      queueMicrotask(run);
+    } else {
+      setTimeout(run, 40);
+    }
   }
 
   async sendMessage() {
     const trimmed = this.userInput.trim();
-    if (!trimmed || this.loading()) return;
+    if (!trimmed || this.loading() || this.streaming()) return;
 
     const now = Date.now();
     if (now - this.lastRequestTime < this.minRequestIntervalMs) {
@@ -155,6 +227,7 @@ export class Chatbot implements OnInit, OnDestroy {
 
     const question = trimmed.slice(0, this.maxQuestionLength);
     this.messages.update(list => [...list, {
+      id: this.nextMessageId++,
       from: 'user',
       text: question,
       timestamp: new Date(),
@@ -164,37 +237,39 @@ export class Chatbot implements OnInit, OnDestroy {
     this.userInput = '';
     this.loading.set(true);
     this.typing.set(true);
-    this.scrollToBottom();
+    this.scrollToBottom(true);
 
-    // Simulate typing delay
-    setTimeout(() => {
-      this.typing.set(false);
-    }, 1500);
+    const startedAt = performance.now();
+    const result = await this.askGeminiWithMeta(question);
+    const elapsedMs = Math.round(performance.now() - startedAt);
 
-    const answer = await this.askGemini(question);
-    this.messages.update(list => [...list, {
-      from: 'bot',
-      text: answer,
-      timestamp: new Date(),
-      type: 'text'
-    }]);
     this.loading.set(false);
-    this.scrollToBottom();
+    this.typing.set(false);
+
+    const meta = result.chunkCount > 0
+      ? `rag · ${result.chunkCount} ctx · ${elapsedMs}ms`
+      : `gemini · ${elapsedMs}ms`;
+
+    this.streamBotMessage(result.text, meta);
   }
 
   selectSuggestion(suggestion: string) {
+    if (this.loading() || this.streaming()) return;
     this.userInput = suggestion;
     this.sendMessage();
   }
 
   clearChat() {
+    this.stopStreaming();
+    this.loading.set(false);
+    this.typing.set(false);
     this.messages.set([]);
     this.conversationHistory = [];
     this.addWelcomeMessage();
   }
 
-  trackByMessage(index: number, message: any): any {
-    return message.timestamp || index;
+  trackByMessage(index: number, message: ChatMessage): number {
+    return message.id || index;
   }
 
   formatTime(timestamp: Date): string {
@@ -218,8 +293,12 @@ export class Chatbot implements OnInit, OnDestroy {
   }
 
   async askGemini(question: string): Promise<string> {
-    // COMMENTED OUT: Original resume data check - now replaced by vector database
-    // if (!this.resume) return 'Resume data not loaded yet.';
+    const result = await this.askGeminiWithMeta(question);
+    return result.text;
+  }
+
+  private async askGeminiWithMeta(question: string): Promise<{ text: string; chunkCount: number }> {
+    let chunkCount = 0;
 
     try {
       let context = '';
@@ -228,17 +307,14 @@ export class Chatbot implements OnInit, OnDestroy {
       if (this.vectorDatabaseInitialized) {
         try {
           const relevantChunks = await this.vectorSearchService.searchSimilar(question, 5);
+          chunkCount = relevantChunks.length;
           context = relevantChunks.map(chunk => chunk.content).join('\n\n');
           console.log('Using vector search results:', relevantChunks.length, 'chunks');
         } catch (error) {
           console.error('Vector search failed, falling back to full resume:', error);
-          // COMMENTED OUT: Original fallback data - now replaced by vector database
-          // context = JSON.stringify(this.resume, null, 2);
           context = 'Vector search temporarily unavailable. Please try again.';
         }
       } else {
-        // COMMENTED OUT: Original fallback method - now replaced by vector database
-        // context = JSON.stringify(this.resume, null, 2);
         context = 'Vector database not initialized. Please refresh the page.';
       }
 
@@ -298,12 +374,12 @@ RESPONSE:`;
       const data = await response.json();
       if (!response.ok) {
         console.error('Gemini API error:', response.status);
-        return 'Sorry, I encountered an issue processing your question. Please try again.';
+        return { text: 'Sorry, I encountered an issue processing your question. Please try again.', chunkCount };
       }
-      return this.parseGeminiResponse(data);
+      return { text: this.parseGeminiResponse(data), chunkCount };
     } catch (e) {
       console.error('Error:', e);
-      return 'I\'m having trouble connecting right now. Please try again in a moment.';
+      return { text: 'I\'m having trouble connecting right now. Please try again in a moment.', chunkCount };
     }
   }
 }
