@@ -79,10 +79,10 @@ export class DataPreparationService {
         if (resumeData.technical_summary) {
             const techSummary = resumeData.technical_summary;
             const skillCategories: Array<{ key: string; id: string; label: string; category: string }> = [
-                { key: 'ai_ml_leadership', id: 'skills_ai', label: 'Applied AI & AI-Assisted Development', category: 'ai' },
-                { key: 'frontend_development', id: 'skills_frontend', label: 'Frontend Development', category: 'frontend' },
-                { key: 'backend_development', id: 'skills_backend', label: 'Backend Development', category: 'backend' },
-                { key: 'cloud_devops', id: 'skills_cloud', label: 'Cloud & DevOps', category: 'cloud' },
+                { key: 'data_management', id: 'skills_data_management', label: 'Data Management & Spreadsheets', category: 'data' },
+                { key: 'frontend_development', id: 'skills_frontend', label: 'Web & Frontend Development', category: 'frontend' },
+                { key: 'backend_development', id: 'skills_backend', label: 'Backend, Cloud & Automation', category: 'backend' },
+                { key: 'ai_ml_leadership', id: 'skills_ai', label: 'Applied AI & Dev Tools', category: 'ai' },
                 { key: 'automation_tools', id: 'skills_automation', label: 'Automation Tools', category: 'automation' },
                 { key: 'development_tools', id: 'skills_tools', label: 'Development Tools', category: 'tools' },
                 { key: 'web_languages', id: 'skills_web', label: 'Web Technologies', category: 'web' },

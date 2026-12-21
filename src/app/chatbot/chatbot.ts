@@ -44,7 +44,9 @@ export class Chatbot implements OnInit, OnDestroy {
   conversationHistory: string[] = [];
   vectorDatabaseInitialized = false;
   suggestedQuestions = [
-    "Tell me about Joe's AI experience",
+    "Tell me about Joe's data management experience",
+    "How does Joe review and validate AI work?",
+    "What live apps are on bcjj.com?",
     "Is Joe open to contract or part-time work?",
     "Where can Joe work on-site?",
     "What are Joe's compensation expectations?",
@@ -54,7 +56,6 @@ export class Chatbot implements OnInit, OnDestroy {
     "What is Joe's educational background?",
     "What industries has Joe worked in?",
     "What are Joe's biggest achievements?",
-    "Does Joe have a portfolio or GitHub?",
     "Tell me about Joe's U.S. DOT work"
   ];
 

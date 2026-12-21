@@ -6,32 +6,34 @@
         "phone": "978.273.0215",
         "linkedin": "www.linkedin.com/in/joseph-beyer-6148171",
         "github": "github.com/JoeBee",
+        "website": "bcjj.com",
         "image": "assets/JoeProfileLinkedIn.jpg",
-        "headline": "Senior Software Engineer | Applied AI, .NET & Angular",
-        "tagline": "Concord, MA · Open to contract, part-time, and hybrid/on-site work in Concord, Cambridge, and Lowell"
+        "headline": "Senior Software & Data Engineer | Angular, JavaScript/TypeScript, .NET, Excel/VBA & Apps Script",
+        "tagline": "Concord, MA · Open to contract, part-time, and full-time roles supporting data management, spreadsheet automation, web development, and small-business operations"
     },
     "availability": {
         "title": "Currently seeking",
         "items": [
-            "Open to contract, part-time, and full-time software engineering work",
-            "On-site several days per week in Concord, Cambridge, Lowell, and nearby Greater Boston / MetroWest",
-            "Hybrid is welcome; I am not limited to fully remote roles",
+            "Open to contract, part-time, and full-time roles supporting data management, spreadsheet automation, web development, and small-business operations",
+            "Hybrid / on-site several days per week in Concord, Cambridge, Lowell, and Greater Boston / MetroWest",
+            "I am not limited to fully remote roles",
             "Compensation is flexible and open for discussion based on the role, scope, and schedule"
         ]
     },
     "summary": {
         "technical_skills_experience": [
-            "Senior software engineer with extensive experience delivering data-intensive applications for government, defense, transportation, insurance, financial services, and enterprise teams, including 11+ years as a federal contractor for the U.S. Dept. of Transportation.",
-            "Combines full-stack engineering in Angular, TypeScript, C#/.NET, SQL Server, Azure, and Firebase with a quantitative foundation (M.S. in Scientific Computing, B.A. in Mathematics) applied to actuarial modeling, statistical analysis, and data-processing systems.",
-            "Recent hands-on AI work includes a personal Angular and Firebase portfolio chatbot using the Gemini API, text embeddings, Firestore-stored vectors, cosine-similarity retrieval, and retrieval-augmented generation (RAG), alongside daily AI-assisted development with Cursor IDE and GitHub Copilot."
+            "Senior software and data engineer with extensive experience building sophisticated, data-intensive applications for government, defense, transportation, insurance, financial services, enterprise teams (including 11+ years as a federal contractor for the U.S. Dept. of Transportation), and small businesses.",
+            "Combines full-stack engineering in Angular, TypeScript, C#/.NET, SQL Server, Azure, and Firebase with hands-on strength in data management, Excel (.xlsm, ExcelJS, SheetJS, VBA), and Google Sheets / Apps Script—backed by a quantitative foundation (M.S. in Scientific Computing, B.A. in Mathematics) applied to actuarial modeling, statistical analysis, reporting, and data cleansing.",
+            "Comfortable partnering directly with small-company stakeholders to replace manual workflows with practical, maintainable solutions—from automated invoicing and supplier-comparison workbooks to custom websites and web apps.",
+            "Enjoys applied AI work—including an Angular/Firebase RAG chatbot using the Gemini API and Firestore vector search, plus daily AI-assisted development with Cursor IDE and GitHub Copilot—with a focus on validated, human-reviewed AI outputs and code."
         ],
-        "next_great_challenge": "Seeking hands-on software engineering work with a local team, including contract, part-time, and hybrid/on-site opportunities near Concord, Cambridge, or Lowell.",
+        "next_great_challenge": "Seeking hands-on software engineering, data management, spreadsheet automation, and web development work with a local team—including contract, part-time, and hybrid/on-site opportunities near Concord, Cambridge, or Lowell.",
         "key_strengths": [
-            "Creative, self-directed builder who originates product ideas and designs, develops, and ships end-to-end web, mobile, and AI-powered applications.",
-            "Hands-on full-stack development, from translating business requirements through implementation, modernization, and support.",
-            "Practical experience integrating Gemini API, text embeddings, and vector search in live AI-powered web applications.",
-            "Strong analytical foundation in mathematics and scientific computing; experienced in actuarial modeling and statistical analysis.",
-            "Collaborative communicator experienced working directly with government, defense, financial-services, international, and business stakeholders."
+            "Turns messy operational workflows into reliable web applications, automated spreadsheets, and structured databases.",
+            "Validated, human-reviewed approach to applied AI—reviewing, testing, and verifying AI-assisted outputs and code rather than relying on AI alone.",
+            "Hands-on full-stack development across Angular, JavaScript/TypeScript, C#/.NET, SQL Server, and Firebase.",
+            "Strong analytical foundation in mathematics and scientific computing; experienced in actuarial modeling, statistical analysis, and data cleansing.",
+            "Collaborative communicator experienced working directly with small-business, government, defense, financial-services, and international stakeholders."
         ],
         "hobbies": [
             "Conceiving and building original mobile apps & games (including kids' apps)",
@@ -41,55 +43,48 @@
         ]
     },
     "technical_summary": {
-        "ai_ml_leadership": [
-            "AI-assisted development (Cursor IDE, GitHub Copilot, Claude)",
-            "Gemini API integration in a portfolio application",
-            "Retrieval-augmented generation (RAG)",
-            "Text embeddings & cosine-similarity search in Firestore",
-            "Grounded prompts using retrieved source content",
-            "AI-assisted code drafting, review, and debugging"
+        "data_management": [
+            "Google Sheets & Google Apps Script",
+            "Microsoft Excel (.xlsm, VBA, ExcelJS, SheetJS)",
+            "Data Cleansing & Migration",
+            "Reporting & PDF Generation",
+            "SQL Server / T-SQL",
+            "Entity Framework & LINQ",
+            "XML / XSLT",
+            "NoSQL (Cloud Firestore)",
+            "MS Access",
+            "Mathematical, Actuarial & Statistical Modeling"
         ],
         "frontend_development": [
-            "Angular (standalone components, modern Angular & AngularJS)",
+            "Angular (modern & AngularJS)",
             "TypeScript & JavaScript ES6+",
-            "Angular Material & Material Design",
-            "Responsive Web Design & Bootstrap",
             "HTML5 / CSS3 / SCSS",
-            "Reactive Programming (RxJS)",
-            "Progressive Web Apps (PWA)"
+            "Responsive Web Design & Bootstrap",
+            "Angular Material",
+            "RxJS",
+            "Progressive Web Apps (PWA)",
+            "RESTful APIs"
         ],
         "backend_development": [
             "C# / .NET Core & .NET Framework",
-            "ASP.NET / ASP.NET Web API & RESTful Services",
-            "Entity Framework & LINQ",
-            "T-SQL & SQL Server",
-            "XML & XSLT",
-            "NoSQL Databases & Real-time Sync (Firestore)",
-            "Serverless Functions (Firebase Cloud Functions)",
-            "Mathematical, Actuarial & Statistical Modeling"
-        ],
-        "cloud_devops": [
+            "ASP.NET / Web API",
             "Google Firebase (Hosting, Firestore, Cloud Functions, Auth, Security Rules)",
             "Microsoft Azure (Azure DevOps, Cloud Services)",
-            "Git & GitHub Version Control",
-            "Legacy System Modernization & Data Migration",
-            "Government & Defense Security Protocols (Public Trust)"
-        ],
-        "automation_tools": [
             "UiPath RPA",
-            "Process Automation",
             "Document Scanning & Data Extraction",
-            "Data Cleansing & Workflow Automation",
-            "Business Process Integration"
+            "Workflow Automation",
+            "Legacy Modernization",
+            "Git & GitHub"
         ],
-        "development_tools": [
-            "Visual Studio",
-            "VS Code",
-            "Cursor IDE (AI-Assisted)",
-            "GitHub Copilot",
+        "ai_ml_leadership": [
+            "AI-Assisted Development (Cursor IDE, GitHub Copilot, Claude)",
+            "Validated & Human-Reviewed AI Workflows",
+            "Gemini API Integration",
+            "Retrieval-Augmented Generation (RAG)",
+            "Text Embeddings & Cosine-Similarity Search",
+            "Visual Studio & VS Code",
             "Firebase Console & CLI",
-            "Postman API Testing",
-            "Chrome DevTools"
+            "Postman & Chrome DevTools"
         ]
     },
     "selected_projects": [
@@ -102,55 +97,20 @@
             "tech": ["Angular 21", "TypeScript", "Firebase Hosting & Firestore", "Gemini API", "Embeddings", "RAG"]
         },
         {
-            "name": "Hi Marine Invoicing",
-            "type": "Production client web application",
-            "url": "https://himarine-invoicing.web.app",
-            "description": "Designed and built interactively with maritime supply stakeholders to automate vessel provisioning workflows: captain RFQ quote generation, multi-tab supplier price comparisons (.xlsm), split Excel/PDF invoicing generated client-side so sensitive files stay local, and a searchable Firestore audit trail.",
-            "tech": ["Angular 21", "TypeScript", "RxJS", "ExcelJS", "SheetJS", "JSZip", "Firebase Hosting, Firestore & Cloud Functions"]
-        },
-        {
-            "name": "Jason Pratt Music",
-            "type": "Client musician website & PWA",
-            "url": "https://jasonprattmusic.com/",
-            "description": "Designed and launched the official website for musician Jason Pratt featuring upcoming shows, YouTube videos, hosted MP3 samples, and booking contact, structured for clean JSON-driven updates with no build step and offline PWA support.",
-            "tech": ["HTML5", "CSS3", "Vanilla JavaScript", "JSON", "Service Worker (PWA)", "GitHub Pages"]
-        },
-        {
-            "name": "Spirit Animal Detector",
-            "type": "Interactive kids' photo & drawing PWA",
-            "url": "https://joebee.github.io/SpiritAnimalApp/",
-            "description": "Kid-friendly, privacy-first PWA where you snap a photo and watch one of 18 hand-sketched spirit animals draw itself over your face. Supports 18 languages, synthesized Web Audio sounds, spoken names for pre-readers, touch/pinch alignment, share cards with a built-in QR code, and offline use with all photos kept on-device.",
-            "tech": ["HTML5", "CSS3", "Vanilla JavaScript", "Web Audio API", "SpeechSynthesis", "Service Worker (PWA)", "GitHub Pages"]
-        },
-        {
-            "name": "History Daily",
-            "type": "Creative AI trivia PWA",
-            "url": "https://history-daily.com/",
-            "description": "Conceived and built an installable daily history trivia game delivering 5 fresh questions each day across rotating categories, using Google Gemini via Firebase Cloud Functions for server-side question generation and AI partial-credit grading with explanations, dark/light mode, and scorecard sharing.",
-            "tech": ["Angular", "Angular Material", "TypeScript", "Google Gemini API", "Firebase Cloud Functions & Firestore", "PWA"]
-        },
-        {
-            "name": "Citizenship Daily",
-            "type": "Independent daily quiz PWA",
-            "url": "https://citizenship-daily-ef3e3.web.app/",
-            "description": "Created a daily U.S. Citizenship quiz web app (5 questions per day) inspired by daily puzzle games, with scheduled midnight Firebase Cloud Functions generating fresh question sets, saved progress, streaks, score statistics, dark mode, and shareable results.",
-            "tech": ["Angular 20", "TypeScript", "RxJS", "Firebase Hosting, Firestore & Cloud Functions", "PWA"]
-        },
-        {
-            "name": "Joe's Races",
-            "type": "Personal running archive PWA",
-            "url": "https://joebee.github.io/Races/",
-            "description": "Built a zero-dependency offline PWA archiving 250 running events (including 242 marathons and ultras) with sortable desktop columns, expandable mobile cards, live search, synced filters, video links, and a swipe-friendly photo lightbox.",
-            "tech": ["HTML5", "CSS3", "Vanilla JavaScript", "JSON", "Service Worker (PWA)", "GitHub Pages"]
+            "name": "Full Portfolio & Live Apps Portal (bcjj.com)",
+            "type": "Explore 8+ live web apps, PWAs & AI projects",
+            "url": "https://bcjj.com",
+            "description": "Visit bcjj.com to launch the full collection of production client software, interactive PWAs, and AI-powered apps—including Hi Marine Invoicing (maritime RFQ & .xlsm invoicing), History Daily & Citizenship Daily (AI-graded & scheduled daily quizzes), Starry Fables (real-time GPS/compass night-sky & 88-constellation guide), Spirit Animal Detector (18-language kids' photo PWA), Jason Pratt Music, and Joe's Races (250-race archive). Built as a live, installable portal with dark/light themes, GA4 analytics, and a Firestore-backed contact form.",
+            "tech": ["Angular 17–21", "JavaScript / TypeScript", "React 18", "HTML5/CSS3", "Firebase (Hosting, Firestore, Cloud Functions)", "Gemini API", "ExcelJS", "Web Audio & Speech APIs", "GPS/Compass AR", "Offline PWAs"]
         }
     ],
     "key_achievements": [
         {
             "category": "Applied AI & Development",
             "achievements": [
-                "Built a personal portfolio chatbot using the Gemini API, text embeddings, Firestore, cosine-similarity retrieval, and retrieval-augmented generation (RAG)",
-                "Adopted AI-assisted development workflows with Cursor IDE and GitHub Copilot for implementation, code review, and debugging",
-                "Developed a web-based Angular application for real-time ship and fleet management"
+                "Built a personal portfolio chatbot using the Gemini API, text embeddings, Firestore, cosine-similarity retrieval, and retrieval-augmented generation (RAG) grounded in verified resume source data",
+                "Adopted AI-assisted development workflows with Cursor IDE and GitHub Copilot—with human review, testing, and validation before shipping",
+                "Built a live apps portal at bcjj.com showcasing 8+ web apps, PWAs, and AI-powered projects"
             ]
         },
         {
@@ -203,28 +163,27 @@
             "role": "Senior Software Engineer (Part-Time Contractor)",
             "date": "January 2025 – Present",
             "tech": [
+                "Google Sheets",
+                "Google Apps Script",
+                "ExcelJS",
+                "SheetJS",
+                ".xlsm",
                 "Angular",
                 "TypeScript",
                 "Angular Material",
                 "RxJS",
                 "JavaScript ES6+",
-                "ExcelJS",
-                "SheetJS",
                 "JSZip",
-                "GitHub",
-                "Cursor IDE",
-                "GitHub Copilot",
-                "Google Firebase Hosting",
-                "Firebase Firestore",
-                "Firebase Cloud Functions",
+                "Firebase (Hosting, Firestore, Cloud Functions)",
                 "RESTful APIs",
-                "Responsive Web Design"
+                "Cursor IDE",
+                "GitHub Copilot"
             ],
             "tasks": [
-                "Partnered interactively with stakeholders to build Hi Marine Invoicing (himarine-invoicing.web.app), a production Angular 21 and Firebase app automating maritime RFQ quotes, supplier comparisons (.xlsm), split Excel/PDF invoicing, and Firestore audit history.",
-                "Developed a web-based Angular application with Material Design components, integrating the vesseltracker.com API for ship and fleet management.",
-                "Used Cursor IDE and GitHub Copilot to assist with implementation, code review, refactoring, and debugging.",
-                "Deployed applications on Google Firebase Hosting and built backend features with Cloud Firestore and Firebase Cloud Functions."
+                "Partnered directly with small-company stakeholders to build Hi Marine Invoicing (himarine-invoicing.web.app), a production Angular 21 and Firebase app automating maritime RFQ quotes, supplier comparisons (.xlsm), split Excel/PDF invoicing, and Firestore audit history.",
+                "Worked with Google Sheets and Apps Script to automate recurring spreadsheet workflows and logistics tracking tasks.",
+                "Developed a web-based Angular application integrating the vesseltracker.com API for ship and fleet management.",
+                "Deployed applications on Google Firebase Hosting with Cloud Firestore and Cloud Functions, using Cursor IDE and GitHub Copilot with human review to accelerate implementation, refactoring, and debugging."
             ]
         },
         {
@@ -382,7 +341,7 @@
             "company": "The Gillette Company, Boston, MA",
             "role": "Programmer / Information Analyst",
             "tech": ["Visual Basic", "VBA", "MS Excel", "MS Access", "Teleform / Softex Scanning", "Math & Statistics"],
-            "description": "Migrated department systems from DOS applications and hardware to modern Windows environments, automated shave-test analysis using statistical best-fit modeling, and implemented a telephone data-retrieval system."
+            "description": "Used MS Excel, VBA, and MS Access to automate shave-test analysis with statistical best-fit modeling; migrated department systems from DOS to Windows and implemented a telephone data-retrieval system."
         },
         {
             "company": "The Boston Globe, Boston, MA",
@@ -457,30 +416,30 @@
             "response": "I bring decades of professional software development experience across legacy modernization, web applications, data-intensive systems, and cloud services, alongside recent hands-on work with Angular, Firebase, and a Gemini-powered RAG portfolio project."
         },
         "ai_leadership": {
-            "keywords": ["AI", "artificial intelligence", "machine learning", "ML", "AI tools", "AI leader", "AI expertise", "AI experience"],
-            "response": "My recent applied-AI work is a personal Angular and Firebase resume chatbot. It uses Gemini to generate answers, with text embeddings stored in Firestore and cosine-similarity ranking to retrieve relevant resume content. I also use Cursor IDE and GitHub Copilot as development assistants."
+            "keywords": ["AI", "artificial intelligence", "machine learning", "ML", "AI tools", "AI leader", "AI expertise", "AI experience", "human review", "validate", "validation", "verify", "trust"],
+            "response": "I treat AI as a practical accelerator paired with human review, testing, and validation. My recent applied-AI work is a personal Angular and Firebase resume chatbot using Gemini, text embeddings stored in Firestore, and cosine-similarity RAG grounded in verified source data. I also use Cursor IDE and GitHub Copilot with human review for implementation, refactoring, and debugging."
         },
         "technology_evolution": {
             "keywords": ["adapt", "pivot", "change", "evolution", "stay current", "learn new", "keep up", "modern", "cutting edge"],
-            "response": "My work has included legacy modernization, web application development, cloud services, and now applied generative AI. I continue to learn new tools while grounding my work in software fundamentals and practical problem-solving."
+            "response": "My work has spanned data management, spreadsheet automation, legacy modernization, web application development (Angular, JavaScript/TypeScript, .NET), cloud services, and validated applied generative AI."
         },
         "future_outlook": {
             "keywords": ["future", "retirement", "planning ahead", "long term", "next steps", "goals", "ambition"],
-            "response": "I am interested in continuing hands-on software development, including applied AI work, with a local team. I am open to contract, part-time, and full-time opportunities."
+            "response": "I am interested in continuing hands-on software engineering, data management, spreadsheet automation, and web development—including human-reviewed applied AI—with a local team. I am open to contract, part-time, and full-time opportunities."
         }
     },
     "professional_philosophy": {
         "core_values": [
-            "Coding and solving complex business problems using a wide variety of technologies is what I do and absolutely love",
+            "Turns messy operational workflows into reliable web applications, automated spreadsheets, and structured databases",
+            "Focuses on validated, human-reviewed AI outputs and code rather than relying on AI alone",
             "I've successfully pivoted with technological changes for decades, staying current while building deep expertise",
-            "Uses AI coding assistants and has built a Gemini-powered RAG portfolio project",
             "Values maintainable software, practical problem-solving, and continuous learning",
             "Continuous learning and adaptation while maintaining strong fundamentals is key to long-term success"
         ],
         "ai_adoption": [
-            "AI-assisted development with Cursor IDE and GitHub Copilot",
-            "Gemini API integration in a personal portfolio application",
-            "Embeddings, Firestore storage, cosine-similarity retrieval, and retrieval-augmented generation"
+            "Validated & human-reviewed AI workflows using Cursor IDE and GitHub Copilot",
+            "Gemini API integration in a personal portfolio application (joebeyerresume.web.app) and live apps on bcjj.com",
+            "Embeddings, Firestore storage, cosine-similarity retrieval, and grounded retrieval-augmented generation"
         ]
     }
 }

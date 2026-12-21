@@ -5,7 +5,7 @@
       <div class="contact-info">
         <div class="dev-eyebrow">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Senior Technologist · Engineering, AI &amp; Solutions · Concord, MA</span>
+          <span>Senior Technologist · Data Management, Web &amp; Applied AI · Concord, MA</span>
         </div>
         <h1 class="hero-name">{{ resume.profile.name }}</h1>
         @if (resume.profile.headline) {
@@ -28,6 +28,11 @@
           @if (resume.profile.github) {
             <a [href]="'https://' + resume.profile.github" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-secondary">
               <mat-icon>code</mat-icon> GitHub
+            </a>
+          }
+          @if (resume.profile.website) {
+            <a [href]="'https://' + resume.profile.website" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-secondary">
+              <mat-icon>apps</mat-icon> {{ resume.profile.website }}
             </a>
           }
           <a class="hero-btn hero-btn-primary print-resume-button" href="assets/Joseph%20Beyer%20Resume.pdf" download="Joseph Beyer Resume.pdf">
@@ -123,16 +128,18 @@
       </button>
       @if (isSectionExpanded('technical')) {
         <div id="technical-content" class="collapsible-body">
-          <div class="skill-category">
-            <h5><mat-icon>psychology</mat-icon> Applied AI & AI-Assisted Development</h5>
-            <div class="skill-chips">
-              @for (skill of resume.technical_summary.ai_ml_leadership; track skill) {
-                <span class="skill-chip ai-ml">{{ skill }}</span>
-              }
+          @if (resume.technical_summary.data_management?.length) {
+            <div class="skill-category">
+              <h5><mat-icon>storage</mat-icon> Data Management &amp; Spreadsheets</h5>
+              <div class="skill-chips">
+                @for (skill of resume.technical_summary.data_management; track skill) {
+                  <span class="skill-chip backend">{{ skill }}</span>
+                }
+              </div>
             </div>
-          </div>
+          }
           <div class="skill-category">
-            <h5><mat-icon>computer</mat-icon> Frontend Development</h5>
+            <h5><mat-icon>computer</mat-icon> Web &amp; Frontend Development</h5>
             <div class="skill-chips">
               @for (skill of resume.technical_summary.frontend_development; track skill) {
                 <span class="skill-chip frontend">{{ skill }}</span>
@@ -140,34 +147,18 @@
             </div>
           </div>
           <div class="skill-category">
-            <h5><mat-icon>dns</mat-icon> Backend Development</h5>
+            <h5><mat-icon>cloud_queue</mat-icon> Backend, Cloud &amp; Automation</h5>
             <div class="skill-chips">
               @for (skill of resume.technical_summary.backend_development; track skill) {
-                <span class="skill-chip backend">{{ skill }}</span>
-              }
-            </div>
-          </div>
-          <div class="skill-category">
-            <h5><mat-icon>cloud_queue</mat-icon> Cloud & DevOps</h5>
-            <div class="skill-chips">
-              @for (skill of resume.technical_summary.cloud_devops; track skill) {
                 <span class="skill-chip cloud">{{ skill }}</span>
               }
             </div>
           </div>
           <div class="skill-category">
-            <h5><mat-icon>smart_toy</mat-icon> Automation Tools</h5>
+            <h5><mat-icon>psychology</mat-icon> Applied AI &amp; Dev Tools</h5>
             <div class="skill-chips">
-              @for (skill of resume.technical_summary.automation_tools; track skill) {
-                <span class="skill-chip automation">{{ skill }}</span>
-              }
-            </div>
-          </div>
-          <div class="skill-category">
-            <h5><mat-icon>settings</mat-icon> Development Tools</h5>
-            <div class="skill-chips">
-              @for (skill of resume.technical_summary.development_tools; track skill) {
-                <span class="skill-chip tools">{{ skill }}</span>
+              @for (skill of resume.technical_summary.ai_ml_leadership; track skill) {
+                <span class="skill-chip ai-ml">{{ skill }}</span>
               }
             </div>
           </div>
@@ -186,7 +177,7 @@
           <div class="collapsible-header-left">
             <mat-icon class="section-icon">psychology</mat-icon>
             <h4>Selected Projects &amp; Creative Portfolio</h4>
-            <span class="project-count-pill">{{ resume.selected_projects.length }} live apps</span>
+            <span class="project-count-pill">8+ live apps</span>
           </div>
           <div class="collapsible-header-right">
             <span class="toggle-label">{{ isSectionExpanded('projects') ? 'Collapse' : 'Show all' }}</span>

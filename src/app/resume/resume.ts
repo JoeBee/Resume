@@ -65,9 +65,9 @@ export class Resume implements OnInit {
     if (resume && resume.profile && resume.technical_summary) {
       // Update meta tags
       this.seoService.updateMetaTags({
-        title: `${resume.profile.name} - Senior Software Engineer | Applied AI`,
-        description: `AI-assisted full-stack engineer in Concord, MA. Open to contract, part-time, and hybrid work in Concord, Cambridge, and Lowell. Angular, TypeScript, C#, Firebase, Gemini, and RAG.`,
-        keywords: `Joseph Beyer, Software Engineer, Concord MA, Cambridge MA, Lowell MA, Contract, Part-time, Hybrid, Angular, TypeScript, C#, Gemini, RAG, Cursor IDE, Firebase, Full Stack, AI-assisted Development`,
+        title: `${resume.profile.name} - Senior Software & Data Engineer | Angular, JS/TS, .NET & Apps Script`,
+        description: `Senior Software & Data Engineer in Concord, MA. Angular, JavaScript/TypeScript, .NET, SQL Server, Firebase, Excel/VBA, Google Sheets & Apps Script, plus validated, human-reviewed applied AI.`,
+        keywords: `Joseph Beyer, Senior Software Engineer, Data Engineer, Data Management, Angular, JavaScript, TypeScript, C#, .NET, Excel, VBA, Google Sheets, Apps Script, Firebase, Gemini, RAG, Human-Reviewed AI, bcjj.com, Concord MA, Cambridge MA, Lowell MA`,
         image: 'https://joebeyerresume.web.app/assets/JoeProfileLinkedIn.jpg',
         url: 'https://joebeyerresume.web.app/',
         type: 'profile'
@@ -86,8 +86,8 @@ export class Resume implements OnInit {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": resume.profile.name,
-        "jobTitle": "Senior Software Engineer",
-        "description": "AI-assisted full-stack engineer in Concord, MA. Open to contract, part-time, and hybrid work in Concord, Cambridge, and Lowell.",
+        "jobTitle": "Senior Software & Data Engineer",
+        "description": "Senior Software & Data Engineer in Concord, MA specializing in Angular, JavaScript/TypeScript, .NET, data management, Excel/VBA, Google Sheets & Apps Script, and validated, human-reviewed applied AI.",
         "url": "https://joebeyerresume.web.app/",
         "image": "https://joebeyerresume.web.app/assets/JoeProfileLinkedIn.jpg",
         "email": resume.profile.email,
@@ -101,12 +101,10 @@ export class Resume implements OnInit {
           "addressCountry": "US"
         },
         "knowsAbout": [
-          ...(resume.technical_summary?.ai_ml_leadership || []),
+          ...(resume.technical_summary?.data_management || []),
           ...(resume.technical_summary?.frontend_development || []),
           ...(resume.technical_summary?.backend_development || []),
-          ...(resume.technical_summary?.cloud_devops || []),
-          ...(resume.technical_summary?.automation_tools || []),
-          ...(resume.technical_summary?.development_tools || [])
+          ...(resume.technical_summary?.ai_ml_leadership || [])
         ]
       };
 
