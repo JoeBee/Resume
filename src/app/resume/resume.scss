@@ -60,8 +60,8 @@ mat-card.contact-flex-container222 {
     align-items: center !important;
     justify-content: flex-start !important;
     gap: 1.5rem !important;
-    padding: 2rem 2.25rem !important;
-    min-height: 270px;
+    padding: 1.75rem 2.25rem !important;
+    min-height: 265px;
     flex-direction: row !important;
     position: relative;
     overflow: hidden;
@@ -69,7 +69,7 @@ mat-card.contact-flex-container222 {
     background-image: url('/assets/linkedin-banner.jpg') !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
-    background-position: right top !important;
+    background-position: 18% top !important;
     border: 1px solid rgba(56, 189, 248, 0.3) !important;
     color: #f8fafc !important;
     box-shadow: 0 16px 36px -8px rgba(6, 24, 38, 0.4) !important;
@@ -148,11 +148,11 @@ mat-card.contact-flex-container222 .mat-mdc-card-content {
 }
 
 .headline {
-    font-size: 1.08rem;
+    font-size: 0.98rem;
     font-weight: 600;
     color: #93c5fd;
-    margin: 0.1rem 0 0.4rem !important;
-    line-height: 1.35;
+    margin: 0.1rem 0 0.35rem !important;
+    line-height: 1.3;
 }
 
 .hero-tagline {
