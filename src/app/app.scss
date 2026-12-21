@@ -428,6 +428,18 @@
   }
 }
 
+.nav-pill-portal {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.35);
+
+  &:hover {
+    color: #e0f2fe;
+    background: rgba(56, 189, 248, 0.22);
+    border-color: rgba(125, 211, 252, 0.65);
+  }
+}
+
 .app-main {
   padding-top: 1.25rem;
   padding-bottom: 3rem;

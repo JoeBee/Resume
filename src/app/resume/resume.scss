@@ -228,6 +228,26 @@ mat-card.contact-flex-container222 .mat-mdc-card-content {
     }
 }
 
+.hero-btn-accent {
+    color: #e0f2fe !important;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.28) 0%, rgba(37, 99, 235, 0.34) 100%) !important;
+    border: 1px solid rgba(125, 211, 252, 0.6) !important;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+
+    &:hover {
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.42) 0%, rgba(37, 99, 235, 0.48) 100%) !important;
+        box-shadow: 0 6px 18px rgba(56, 189, 248, 0.38);
+    }
+}
+
+.hero-btn-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    object-fit: cover;
+    display: block;
+}
+
 .hero-btn-primary {
     color: #0f172a !important;
     background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%) !important;
@@ -910,6 +930,191 @@ mat-card ul:last-child {
 
 .projects-expanded-list {
     margin-bottom: 0 !important;
+}
+
+/* ===== BCJJ.com Portal Showcase ===== */
+.bcjj-portal-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.15rem;
+    margin-bottom: 0.95rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0b192c 0%, #102a43 60%, #0f3a5c 100%);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    box-shadow: 0 8px 22px -6px rgba(11, 25, 44, 0.35);
+    text-decoration: none;
+    color: #f8fafc;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        border-color: rgba(125, 211, 252, 0.72);
+        box-shadow: 0 12px 26px -6px rgba(14, 165, 233, 0.32);
+    }
+}
+
+.bcjj-portal-left {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+}
+
+.bcjj-portal-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.bcjj-portal-copy {
+    min-width: 0;
+}
+
+.bcjj-portal-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f8fafc;
+    line-height: 1.25;
+}
+
+.bcjj-portal-sub {
+    font-size: 0.84rem;
+    color: #cbd5e1;
+    margin-top: 0.18rem;
+    line-height: 1.35;
+}
+
+.bcjj-portal-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    color: #0f172a;
+    background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.32);
+
+    mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.bcjj-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.bcjj-app-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.8rem;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    color: #0f172a;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        background: #ffffff;
+        border-color: #60a5fa;
+        box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.22);
+
+        .bcjj-app-ext {
+            color: #2563eb;
+            transform: translate(1px, -1px);
+        }
+    }
+}
+
+.bcjj-app-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+}
+
+.bcjj-app-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.bcjj-app-ext {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #94a3b8;
+    transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.bcjj-app-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.bcjj-app-sub {
+    font-size: 0.78rem;
+    color: #475569;
+    line-height: 1.3;
+    margin-top: 0.2rem;
+    margin-bottom: 0.55rem;
+    flex-grow: 1;
+}
+
+.bcjj-app-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+}
+
+.bcjj-app-tag {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 600;
+    color: #1e40af;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 0.1rem 0.45rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .bcjj-apps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bcjj-portal-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 520px) {
+    .bcjj-apps-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .job-date-pill {

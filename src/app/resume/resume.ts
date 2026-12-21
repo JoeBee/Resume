@@ -19,6 +19,14 @@ type ResumeSectionKey =
   | 'education'
   | 'training';
 
+export interface PortfolioAppCard {
+  name: string;
+  subtitle: string;
+  url: string;
+  icon: string;
+  tags: string[];
+}
+
 @Component({
   selector: 'app-resume',
   standalone: true,
@@ -30,12 +38,71 @@ export class Resume implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly seoService = inject(SeoService);
   readonly resumeData = signal<any>(null);
+  readonly portfolioApps: PortfolioAppCard[] = [
+    {
+      name: 'Hi Marine Invoicing',
+      subtitle: 'Maritime RFQ & .xlsm invoicing',
+      url: 'https://himarine-invoicing.web.app',
+      icon: 'assets/bcjj-icons/hi-marine-invoicing.png',
+      tags: ['Angular 21', 'ExcelJS', 'Firebase']
+    },
+    {
+      name: "Joe Beyer's Resume",
+      subtitle: 'Interactive RAG chatbot & PDF',
+      url: 'https://joebeyerresume.web.app',
+      icon: 'assets/bcjj-icons/joe-beyer-resume.jpg',
+      tags: ['Gemini / RAG', 'Angular 21', 'Firestore']
+    },
+    {
+      name: 'History Daily',
+      subtitle: 'AI-graded daily history trivia',
+      url: 'https://history-daily.com/',
+      icon: 'assets/bcjj-icons/history-daily.png',
+      tags: ['Gemini API', 'Angular 17', 'PWA']
+    },
+    {
+      name: 'Citizenship Daily',
+      subtitle: 'Daily U.S. citizenship quiz',
+      url: 'https://citizenship-daily-ef3e3.web.app/',
+      icon: 'assets/bcjj-icons/citizenship-daily.png',
+      tags: ['Angular 20', 'Cloud Functions']
+    },
+    {
+      name: 'Starry Fables',
+      subtitle: 'GPS/compass 88-constellation guide',
+      url: 'https://joebee.github.io/StarryFables/',
+      icon: 'assets/bcjj-icons/starry-fables.png',
+      tags: ['Vanilla JS', 'Web Speech', 'AR / PWA']
+    },
+    {
+      name: 'Spirit Animal Detector',
+      subtitle: '18-language kids’ photo PWA',
+      url: 'https://joebee.github.io/SpiritAnimalApp/',
+      icon: 'assets/bcjj-icons/spirit-animal-detector.png',
+      tags: ['Vanilla JS', 'Web Audio', 'PWA']
+    },
+    {
+      name: 'Jason Pratt Music',
+      subtitle: 'Official musician site & PWA',
+      url: 'https://jasonprattmusic.com/',
+      icon: 'assets/bcjj-icons/jason-pratt-music.png',
+      tags: ['Vanilla JS', 'Audio/Video', 'PWA']
+    },
+    {
+      name: "Joe's Races",
+      subtitle: '250-event running archive PWA',
+      url: 'https://joebee.github.io/Races/',
+      icon: 'assets/bcjj-icons/joes-races.png',
+      tags: ['Vanilla JS', 'Offline PWA']
+    }
+  ];
+
   readonly sectionExpanded = signal<Record<ResumeSectionKey, boolean>>({
     availability: true,
     summary: true,
     experience: true,
     earlierExperience: false,
-    projects: false,
+    projects: true,
     technical: true,
     achievements: true,
     education: true,

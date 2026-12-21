@@ -31,8 +31,9 @@
             </a>
           }
           @if (resume.profile.website) {
-            <a [href]="'https://' + resume.profile.website" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-secondary">
-              <mat-icon>apps</mat-icon> {{ resume.profile.website }}
+            <a [href]="'https://' + resume.profile.website" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-accent">
+              <img src="assets/bcjj-icons/bcjj-icon.png" alt="" class="hero-btn-icon" aria-hidden="true" />
+              {{ resume.profile.website }} &nearr;
             </a>
           }
           <a class="hero-btn hero-btn-primary print-resume-button" href="assets/Joseph%20Beyer%20Resume.pdf" download="Joseph Beyer Resume.pdf">
@@ -195,35 +196,40 @@
           </div>
         } @else {
           <div id="selected-projects-content" class="projects-expanded-list">
-            @for (project of resume.selected_projects; track project.name) {
-              <div class="professional-experience">
-                <div class="job-header">
-                  <div class="job-details">
-                    <strong>{{ project.name }}</strong> · {{ project.type }}
+            <a href="https://bcjj.com" target="_blank" rel="noopener noreferrer" class="bcjj-portal-banner">
+              <div class="bcjj-portal-left">
+                <img src="assets/bcjj-icons/bcjj-icon.png" alt="BCJJ.com Portal" class="bcjj-portal-icon" />
+                <div class="bcjj-portal-copy">
+                  <div class="bcjj-portal-title">
+                    BCJJ.com &mdash; Interactive Apps &amp; Portfolio Portal
                   </div>
-                </div>
-                <p>{{ project.description }}</p>
-                @if (project.url || project.repo) {
-                  <div class="d-flex flex-wrap mb-2" style="gap: 1.25rem;">
-                    @if (project.url) {
-                      <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <mat-icon>open_in_new</mat-icon> Live App
-                      </a>
-                    }
-                    @if (project.repo) {
-                      <a [href]="project.repo" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <mat-icon>code</mat-icon> Source on GitHub
-                      </a>
-                    }
+                  <div class="bcjj-portal-sub">
+                    Explore all live web apps, PWAs, AI experiments, and client projects in one dark/light installable hub.
                   </div>
-                }
-                <div class="skill-chips">
-                  @for (tech of project.tech; track tech) {
-                    <span class="skill-chip">{{ tech }}</span>
-                  }
                 </div>
               </div>
-            }
+              <span class="bcjj-portal-cta">
+                Visit bcjj.com <mat-icon>open_in_new</mat-icon>
+              </span>
+            </a>
+
+            <div class="bcjj-apps-grid">
+              @for (app of portfolioApps; track app.name) {
+                <a [href]="app.url" target="_blank" rel="noopener noreferrer" class="bcjj-app-card">
+                  <div class="bcjj-app-top">
+                    <img [src]="app.icon" [alt]="app.name" class="bcjj-app-icon" loading="lazy" />
+                    <mat-icon class="bcjj-app-ext" aria-hidden="true">north_east</mat-icon>
+                  </div>
+                  <div class="bcjj-app-name">{{ app.name }}</div>
+                  <div class="bcjj-app-sub">{{ app.subtitle }}</div>
+                  <div class="bcjj-app-tags">
+                    @for (tag of app.tags; track tag) {
+                      <span class="bcjj-app-tag">{{ tag }}</span>
+                    }
+                  </div>
+                </a>
+              }
+            </div>
           </div>
         }
       </mat-card>
