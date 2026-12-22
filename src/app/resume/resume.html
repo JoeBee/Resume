@@ -217,7 +217,7 @@
               @for (app of portfolioApps; track app.name) {
                 <a [href]="app.url" target="_blank" rel="noopener noreferrer" class="bcjj-app-card">
                   <div class="bcjj-app-top">
-                    <img [src]="app.icon" [alt]="app.name" class="bcjj-app-icon" loading="lazy" />
+                    <img [src]="app.icon" [alt]="app.name" class="bcjj-app-icon" [style.background]="app.iconBg || null" loading="lazy" />
                     <mat-icon class="bcjj-app-ext" aria-hidden="true">north_east</mat-icon>
                   </div>
                   <div class="bcjj-app-name">{{ app.name }}</div>

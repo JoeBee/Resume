@@ -24,6 +24,7 @@ export interface PortfolioAppCard {
   subtitle: string;
   url: string;
   icon: string;
+  iconBg?: string;
   tags: string[];
 }
 
@@ -47,27 +48,6 @@ export class Resume implements OnInit {
       tags: ['Angular 21', 'ExcelJS', 'Firebase']
     },
     {
-      name: "Joe Beyer's Resume",
-      subtitle: 'Interactive RAG chatbot & PDF',
-      url: 'https://joebeyerresume.web.app',
-      icon: 'assets/bcjj-icons/joe-beyer-resume.jpg',
-      tags: ['Gemini / RAG', 'Angular 21', 'Firestore']
-    },
-    {
-      name: 'History Daily',
-      subtitle: 'AI-graded daily history trivia',
-      url: 'https://history-daily.com/',
-      icon: 'assets/bcjj-icons/history-daily.png',
-      tags: ['Gemini API', 'Angular 17', 'PWA']
-    },
-    {
-      name: 'Citizenship Daily',
-      subtitle: 'Daily U.S. citizenship quiz',
-      url: 'https://citizenship-daily-ef3e3.web.app/',
-      icon: 'assets/bcjj-icons/citizenship-daily.png',
-      tags: ['Angular 20', 'Cloud Functions']
-    },
-    {
       name: 'Starry Fables',
       subtitle: 'GPS/compass 88-constellation guide',
       url: 'https://joebee.github.io/StarryFables/',
@@ -79,7 +59,15 @@ export class Resume implements OnInit {
       subtitle: '18-language kids’ photo PWA',
       url: 'https://joebee.github.io/SpiritAnimalApp/',
       icon: 'assets/bcjj-icons/spirit-animal-detector.png',
+      iconBg: 'linear-gradient(135deg, #312e81 0%, #6d28d9 100%)',
       tags: ['Vanilla JS', 'Web Audio', 'PWA']
+    },
+    {
+      name: 'History Daily',
+      subtitle: 'AI-graded daily history trivia',
+      url: 'https://history-daily.com/',
+      icon: 'assets/bcjj-icons/history-daily.png',
+      tags: ['Gemini API', 'Angular 17', 'PWA']
     },
     {
       name: 'Jason Pratt Music',
@@ -87,6 +75,13 @@ export class Resume implements OnInit {
       url: 'https://jasonprattmusic.com/',
       icon: 'assets/bcjj-icons/jason-pratt-music.png',
       tags: ['Vanilla JS', 'Audio/Video', 'PWA']
+    },
+    {
+      name: 'Citizenship Daily',
+      subtitle: 'Daily U.S. citizenship quiz',
+      url: 'https://citizenship-daily-ef3e3.web.app/',
+      icon: 'assets/bcjj-icons/citizenship-daily.png',
+      tags: ['Angular 20', 'Cloud Functions']
     },
     {
       name: "Joe's Races",
